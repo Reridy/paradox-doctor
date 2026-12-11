@@ -1,1 +1,53 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="How to debug unknown effect, unknown trigger and scope-related HOI4 modding errors."><link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/unknown-effect.html"><title>HOI4 Unknown Effect or Trigger — Paradox Doctor</title><link rel="stylesheet" href="../style.css"><script src="../analytics.js"></script></head><body data-game="hoi4"><header class="site-header"><a class="brand" href="../?game=hoi4"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=hoi4#workspace">Diagnose</a><a href="../guides.html">Guides</a></nav></header><main class="page"><p class="eyebrow">HOI4 ERROR GUIDE</p><h1>Unknown effect, trigger or scope failure</h1><p>The same-looking error can come from a typo, an unavailable command, the wrong script context, or a scope that changed earlier than expected.</p><div class="page-card"><h2>Debug in this order</h2><ol><li>Confirm the command name against a working example for the current game version.</li><li>Check whether the command is valid as an effect, trigger or modifier in that location.</li><li>Trace the current scope immediately before the reported line.</li><li>Check scripted effects/triggers and dependencies if the command is custom.</li><li>After a fix, reproduce once with a fresh log rather than reading stale messages.</li></ol><div class="guide-cta"><a class="primary-btn" href="../?game=hoi4#workspace">Analyze HOI4 log</a><a class="secondary-btn" href="unexpected-token.html">Parser guide</a></div></div></main><footer><div><strong>Paradox Doctor</strong></div><nav><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Why Hearts of Iron IV logs &quot;Unknown effect&quot; or &quot;Unknown trigger&quot;: typos, effects used inside trigger blocks, wrong scope, and commands renamed by game updates. Step-by-step fixes with examples.">
+  <meta property="og:title" content="HOI4 &quot;Unknown effect&quot; or &quot;Unknown trigger&quot; Error — Paradox Doctor">
+  <meta property="og:description" content="Why Hearts of Iron IV logs &quot;Unknown effect&quot; or &quot;Unknown trigger&quot;: typos, effects used inside trigger blocks, wrong scope, and commands renamed by game updates. Step-by-step fixes with examples.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/unknown-effect.html">
+  <title>HOI4 &quot;Unknown effect&quot; or &quot;Unknown trigger&quot; Error — Paradox Doctor</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "HOI4 unknown effect, unknown trigger and wrong-scope errors", "description": "Why Hearts of Iron IV logs \"Unknown effect\" or \"Unknown trigger\": typos, effects used inside trigger blocks, wrong scope, and commands renamed by game updates. Step-by-step fixes with examples.", "url": "https://reridy.github.io/paradox-doctor/errors/unknown-effect.html", "dateModified": "2026-12-11", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between an effect and a trigger?", "acceptedAnswer": {"@type": "Answer", "text": "A trigger checks a condition and returns true or false. An effect changes the game state. Trigger blocks such as available, allowed and limit cannot contain effects."}}, {"@type": "Question", "name": "Why does my effect do nothing even though the log is clean?", "acceptedAnswer": {"@type": "Answer", "text": "The command may be valid but running in the wrong scope, or the surrounding limit is never true. Add a temporary log or custom_effect_tooltip to confirm the block runs."}}, {"@type": "Question", "name": "My mod broke after an update and logs many unknown effects. Where do I start?", "acceptedAnswer": {"@type": "Answer", "text": "Group the messages by key. Fix each distinct key once across the whole mod, starting with the ones that appear most often."}}]}]</script>
+  <script src="../language.js"></script>
+  <script src="../analytics.js" defer></script>
+</head>
+<body data-game="hoi4">
+<header class="site-header"><a class="brand" href="../?game=hoi4"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=hoi4#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></header>
+<main class="page">
+  <p class="eyebrow">HOI4 SCRIPT GUIDE</p>
+  <h1>HOI4 unknown effect, unknown trigger and wrong-scope errors</h1>
+  <p>HOI4 script has two different kinds of commands. <strong>Triggers</strong> ask a question (<code>has_war = yes</code>, <code>tag = GER</code>). <strong>Effects</strong> change the game (<code>add_political_power = 50</code>, <code>add_ideas = my_idea</code>). An “unknown effect” or “unknown trigger” message means the engine found a key it does not recognise <em>in that kind of block</em>.</p>
+  <p class="muted">Updated December 2026.</p>
+  <div class="page-card"><h2>Quick answer</h2><p>Copy the exact key from the log and check, in this order: (1) spelling, (2) whether it is an effect sitting in a trigger block or a trigger sitting in an effect block, (3) whether the current scope is a country, state or character, and (4) whether a game update renamed or removed it.</p><div class="guide-cta"><a class="primary-btn" href="../?game=hoi4#workspace">Group unknown keys from error.log</a></div></div>
+<div class="page-card"><h2>Cause 1: a typo</h2><p>The most common cause by far. <code>add_politcal_power</code>, <code>add_idea</code> instead of <code>add_ideas</code>, or <code>has_contoller</code>. Search the HOI4 wiki effect and trigger lists or vanilla files for the exact name, and copy it rather than retyping.</p></div>
+<div class="page-card"><h2>Cause 2: effect and trigger blocks mixed up</h2><p>Blocks such as <code>available</code>, <code>allowed</code>, <code>bypass</code>, <code>limit</code> and <code>trigger</code> only accept triggers. Blocks such as <code>completion_reward</code>, <code>immediate</code>, <code>option</code> and <code>effect</code> only accept effects.</p><pre><code># Wrong: an effect inside a trigger block
+available = {
+    add_political_power = 50
+}
+
+# Wrong: a trigger directly inside an effect block
+completion_reward = {
+    has_war = yes
+    add_political_power = 50
+}
+
+# Right: use if + limit to test inside an effect block
+completion_reward = {
+    if = {
+        limit = { has_war = yes }
+        add_political_power = 50
+    }
+}</code></pre></div>
+<div class="page-card"><h2>Cause 3: the right command in the wrong scope</h2><p>Every command runs “on” something: a country, a state or a character. A state command used while the script is still in country scope (or the reverse) is either rejected or silently does nothing. Switch scope explicitly first, for example <code>123 = { ... }</code> for state 123, <code>GER = { ... }</code> for a country, or <code>every_owned_state = { ... }</code> to loop over states. Remember that <code>ROOT</code>, <code>THIS</code> and <code>FROM</code> change meaning depending on where the block runs (focus, event, decision).</p></div>
+<div class="page-card"><h2>Cause 4: renamed or removed after an update</h2><p>If a mod worked before a patch and now logs unknown keys, compare the key with the current vanilla files. Search the game folder for the old name: if vanilla no longer uses it anywhere, it was probably renamed or removed. Check the patch notes for that version and update every occurrence, not just the first one in the log.</p></div>
+<div class="page-card"><h2>Cause 5: scripted effects and triggers that are not loaded</h2><p>Your own <code>scripted_effects</code> and <code>scripted_triggers</code> count as unknown if their file failed to load (often because of an earlier parser error in that file) or if the name differs by one character. Check the definition file for a parser error first — see the <a href="unexpected-token.html">unexpected token guide</a>.</p></div>
+<div class="page-card"><h2>Quick checklist</h2><ul><li>Copy the key from the log and search for it in vanilla and in your mod.</li><li>Look at the block it sits in: does that block expect triggers or effects?</li><li>Write down the current scope (country / state / character) at that line.</li><li>Check whether the file defining a scripted effect or trigger has its own errors.</li><li>Relaunch once and re-read a fresh log.</li></ul></div>
+  <div class="page-card"><h2>FAQ</h2><h3>What is the difference between an effect and a trigger?</h3><p>A trigger checks a condition and returns true or false. An effect changes the game state. Trigger blocks such as available, allowed and limit cannot contain effects.</p><h3>Why does my effect do nothing even though the log is clean?</h3><p>The command may be valid but running in the wrong scope, or the surrounding limit is never true. Add a temporary log or custom_effect_tooltip to confirm the block runs.</p><h3>My mod broke after an update and logs many unknown effects. Where do I start?</h3><p>Group the messages by key. Fix each distinct key once across the whole mod, starting with the ones that appear most often.</p></div>
+  <div class="page-card"><h2>Related guides</h2><p><a href="unexpected-token.html">Unexpected token</a> · <a href="hoi4-mod-broken-after-update.html">Mod broke after a game update</a> · <a href="hoi4-error-log-guide.html">How to read HOI4 error.log</a></p></div>
+</main>
+<footer><div><strong>Paradox Doctor</strong><span>Unofficial community tool. Not affiliated with Paradox Interactive.</span></div><nav><a href="../guides.html">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav></footer>
+</body>
+</html>

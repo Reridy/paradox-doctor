@@ -1,1 +1,54 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Victoria 3 Jomini scope and event-target troubleshooting for unset and wrong-scope errors."><link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/vic3-scope.html"><title>Victoria 3 Unset or Wrong Scope — Paradox Doctor</title><link rel="stylesheet" href="../style.css"><script src="../analytics.js"></script></head><body data-game="vic3"><header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a></nav></header><main class="page"><p class="eyebrow">VICTORIA 3 JOMINI GUIDE</p><h1>Unset scope, wrong scope and event-target failures</h1><p>These errors usually mean the engine reached a command with a different object type—or no valid object—than the script expected.</p><div class="page-card"><h2>Trace the scope, not just the failing line</h2><ol><li>Start at the reported line and identify the object type the command expects.</li><li>Walk backward through each scope transition.</li><li>Check saved/event targets for cases where the target may never have been set.</li><li>Compare the structure with a working example from the current game version.</li><li>Fix the earliest invalid transition and generate a fresh log.</li></ol><div class="guide-cta"><a class="primary-btn" href="../?game=vic3#workspace">Analyze Victoria 3 error.log</a><a class="secondary-btn" href="vic3-journal-events.html">Journal/event guide</a></div></div></main><footer><div><strong>Paradox Doctor</strong></div><nav><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Understand Victoria 3 scope errors: what root, scope:, c: and s: mean, why saved scopes are unset, how to guard with exists, and how to use script_docs to check which scope a command needs.">
+  <meta property="og:title" content="Victoria 3 Unset Scope and Wrong Scope Errors — How to Fix — Paradox Doctor">
+  <meta property="og:description" content="Understand Victoria 3 scope errors: what root, scope:, c: and s: mean, why saved scopes are unset, how to guard with exists, and how to use script_docs to check which scope a command needs.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/vic3-scope.html">
+  <title>Victoria 3 Unset Scope and Wrong Scope Errors — How to Fix — Paradox Doctor</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Victoria 3 unset scope, wrong scope and event-target errors", "description": "Understand Victoria 3 scope errors: what root, scope:, c: and s: mean, why saved scopes are unset, how to guard with exists, and how to use script_docs to check which scope a command needs.", "url": "https://reridy.github.io/paradox-doctor/errors/vic3-scope.html", "dateModified": "2026-12-11", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does unset scope mean in Victoria 3?", "acceptedAnswer": {"@type": "Answer", "text": "The script referenced a saved scope or event target that was never set at that moment, usually because save_scope_as did not run or found nothing."}}, {"@type": "Question", "name": "How do I find which scope an effect needs?", "acceptedAnswer": {"@type": "Answer", "text": "Run script_docs in the debug console; it writes effect and trigger documentation, including supported scopes, to the logs folder."}}, {"@type": "Question", "name": "Why do I get thousands of scope errors?", "acceptedAnswer": {"@type": "Answer", "text": "A periodic script, such as a journal entry check, can hit the same bad scope every tick. Fix the one source and the repeats disappear."}}]}]</script>
+  <script src="../language.js"></script>
+  <script src="../analytics.js" defer></script>
+</head>
+<body data-game="vic3">
+<header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></header>
+<main class="page">
+  <p class="eyebrow">VICTORIA 3 JOMINI GUIDE</p>
+  <h1>Victoria 3 unset scope, wrong scope and event-target errors</h1>
+  <p>In Victoria 3 every trigger and effect runs on an object: a country, state, character, pop and so on. A <strong>wrong scope</strong> error means a command received the wrong type of object. An <strong>unset scope</strong> error means the script referred to something — usually a saved <code>scope:name</code> — that was never set.</p>
+  <p class="muted">Updated December 2026.</p>
+  <div class="page-card"><h2>Quick answer</h2><p>Find the reported file and line, write down the object type the command expects, and walk backwards through each scope change to see what you actually have. For unset scopes, make sure <code>save_scope_as</code> ran before the reference, and guard optional references with <code>exists = scope:name</code>.</p><div class="guide-cta"><a class="primary-btn" href="../?game=vic3#workspace">Group scope errors from error.log</a></div></div>
+<div class="page-card"><h2>Scope basics</h2><ul><li><code>root</code> — the object the event, journal entry or decision belongs to.</li><li><code>this</code> — the current scope at this point in the block.</li><li><code>c:GBR</code> — a country by tag. <code>s:STATE_LONDON</code> — a state region. <code>cu:british</code> — a culture.</li><li><code>scope:my_target</code> — a scope you saved earlier with <code>save_scope_as = my_target</code>.</li><li>Links such as <code>owner</code>, <code>capital</code> or <code>ruler</code> move from one object type to another.</li></ul></div>
+<div class="page-card"><h2>Why a saved scope is unset</h2><pre><code># Event option uses a target that was never saved
+option = {
+    name = my_mod.2.a
+    scope:rival = { add_modifier = { name = my_modifier } }
+}
+
+# Fix: save it where it is known, and guard it
+immediate = {
+    random_country = {
+        limit = { has_diplomatic_pact = { who = root type = rivalry } }
+        save_scope_as = rival
+    }
+}
+option = {
+    name = my_mod.2.a
+    if = {
+        limit = { exists = scope:rival }
+        scope:rival = { add_modifier = { name = my_modifier } }
+    }
+}</code></pre><p>If <code>random_country</code> finds nothing, the scope stays unset — that is why the <code>exists</code> guard matters. Check the trigger and modifier names against your game version.</p></div>
+<div class="page-card"><h2>Why a scope is the wrong type</h2><ul><li>A country effect used inside a state block (or the reverse) without moving through <code>owner</code> or another link.</li><li>An event declared as one type but triggered from another scope.</li><li>A link that returns a different type than you assumed — for example a state region versus a state.</li></ul></div>
+<div class="page-card"><h2>Let the game tell you what each command needs</h2><p>Jomini games can write their own scripting documentation. With the game in debug mode, the console command <code>script_docs</code> writes lists of effects, triggers and event targets — including the scopes each one supports — to the logs folder. Searching those files for the failing command is the quickest way to learn what scope it expects.</p></div>
+<div class="page-card"><h2>Debugging order</h2><ol><li>Fix parser errors first; a broken block can make every later scope wrong.</li><li>Group repeated scope errors: one bad scope in a periodic script can log thousands of lines.</li><li>Fix the earliest invalid transition, relaunch, read a fresh log.</li></ol><p>Paradox Doctor groups wrong-scope and unset-target messages from <code>error.log</code> and shows the source locations together, so repeated messages collapse into one item.</p></div>
+  <div class="page-card"><h2>FAQ</h2><h3>What does unset scope mean in Victoria 3?</h3><p>The script referenced a saved scope or event target that was never set at that moment, usually because save_scope_as did not run or found nothing.</p><h3>How do I find which scope an effect needs?</h3><p>Run script_docs in the debug console; it writes effect and trigger documentation, including supported scopes, to the logs folder.</p><h3>Why do I get thousands of scope errors?</h3><p>A periodic script, such as a journal entry check, can hit the same bad scope every tick. Fix the one source and the repeats disappear.</p></div>
+  <div class="page-card"><h2>Related guides</h2><p><a href="vic3-thousands-of-errors.html">Thousands of errors</a> · <a href="vic3-journal-events.html">Journal entries and events</a> · <a href="vic3-journal-entry-not-working.html">Journal entry not working</a></p></div>
+</main>
+<footer><div><strong>Paradox Doctor</strong><span>Unofficial community tool. Not affiliated with Paradox Interactive.</span></div><nav><a href="../guides.html">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav></footer>
+</body>
+</html>

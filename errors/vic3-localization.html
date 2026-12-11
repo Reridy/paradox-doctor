@@ -1,1 +1,46 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Victoria 3 localization troubleshooting for paths, language headers, YML syntax, encoding and raw keys."><link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/vic3-localization.html"><title>Victoria 3 Localization Not Showing — Paradox Doctor</title><link rel="stylesheet" href="../style.css"><script src="../analytics.js"></script></head><body data-game="vic3"><header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a></nav></header><main class="page"><p class="eyebrow">VICTORIA 3 GUIDE</p><h1>Localization shows raw keys</h1><p>If an identifier appears instead of readable text, the object may exist while its localization file is missing, malformed or not loaded from the expected path.</p><div class="page-card"><h2>Checklist</h2><ol><li>Verify the file is under the expected <code>localization</code> structure.</li><li>Make the first non-comment line a language header such as <code>l_english:</code>.</li><li>Check <code>key:0 "Text"</code> syntax and duplicate keys.</li><li>If a valid-looking file still does not load, verify its UTF-8/BOM encoding in your editor.</li><li>Confirm the key exactly matches the script reference.</li></ol><p>Paradox Doctor reads the raw file bytes for BOM information instead of guessing from already-decoded text.</p><div class="guide-cta"><a class="primary-btn" href="../?game=vic3#workspace">Scan Victoria 3 localization</a><a class="secondary-btn" href="vic3-scope.html">Scope guide</a></div></div></main><footer><div><strong>Paradox Doctor</strong></div><nav><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Victoria 3 shows raw keys like je_my_entry instead of text? Check folder name, _l_english.yml filename, UTF-8 with BOM, the l_english: header, key formatting, duplicates and the replace folder.">
+  <meta property="og:title" content="Victoria 3 Localization Not Showing (Raw Keys) — Fix Checklist — Paradox Doctor">
+  <meta property="og:description" content="Victoria 3 shows raw keys like je_my_entry instead of text? Check folder name, _l_english.yml filename, UTF-8 with BOM, the l_english: header, key formatting, duplicates and the replace folder.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/vic3-localization.html">
+  <title>Victoria 3 Localization Not Showing (Raw Keys) — Fix Checklist — Paradox Doctor</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Victoria 3 localization not showing: fix checklist", "description": "Victoria 3 shows raw keys like je_my_entry instead of text? Check folder name, _l_english.yml filename, UTF-8 with BOM, the l_english: header, key formatting, duplicates and the replace folder.", "url": "https://reridy.github.io/paradox-doctor/errors/vic3-localization.html", "dateModified": "2026-12-11", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Victoria 3 need a BOM in localization files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, save localization .yml files as UTF-8 with BOM. A missing BOM is a common reason a whole file does not load."}}, {"@type": "Question", "name": "Why does my text show in HOI4 but not Victoria 3?", "acceptedAnswer": {"@type": "Answer", "text": "HOI4 uses the localisation folder and Victoria 3 uses localization. The folder must match the game."}}, {"@type": "Question", "name": "How do I change vanilla text without copying the whole file?", "acceptedAnswer": {"@type": "Answer", "text": "Put only the changed keys in a file inside a replace folder."}}]}]</script>
+  <script src="../language.js"></script>
+  <script src="../analytics.js" defer></script>
+</head>
+<body data-game="vic3">
+<header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></header>
+<main class="page">
+  <p class="eyebrow">VICTORIA 3 LOCALIZATION GUIDE</p>
+  <h1>Victoria 3 localization not showing: fix checklist</h1>
+  <p>When Victoria 3 shows a raw key such as <code>je_my_journal</code> or <code>my_event.1.t</code> instead of text, either the key is missing or the file that contains it was never loaded. A single file-format mistake hides every key in that file.</p>
+  <p class="muted">Updated December 2026.</p>
+  <div class="page-card"><h2>Quick answer</h2><p>Check five things: the file is under <code>localization/</code> (with a z), the name ends in <code>_l_english.yml</code>, it is saved as UTF-8 <strong>with BOM</strong>, the first line is <code>l_english:</code>, and each entry is indented with a space and quoted.</p><div class="guide-cta"><a class="primary-btn" href="../?game=vic3#workspace">Check localization files</a></div></div>
+<div class="page-card"><h2>Correct file layout</h2><pre><code>my_mod/
+  localization/
+    english/
+      my_mod_l_english.yml
+    replace/
+      english/
+        my_overrides_l_english.yml</code></pre><pre><code>l_english:
+ je_my_journal: "My Journal Entry"
+ je_my_journal_reason: "Why this matters"
+ my_event.1.t: "A New Era"
+ my_event.1.d: "Description text."
+ my_event.1.a: "Excellent."</code></pre><p>Victoria 3 uses <code>localization</code>; HOI4 uses <code>localisation</code>. Copying a folder name from a HOI4 tutorial is a common reason a Victoria 3 mod loads no text at all.</p></div>
+<div class="page-card"><h2>Checklist when nothing in the file shows</h2><ol><li>Folder name spelled <code>localization</code>.</li><li>Filename contains <code>l_english</code>, ideally ending in <code>_l_english.yml</code>, and the extension is <code>.yml</code>, not <code>.yaml</code> or <code>.txt</code>.</li><li>Encoding is UTF-8 with BOM. Many editors save UTF-8 without BOM by default; change it explicitly.</li><li>The first line is exactly <code>l_english:</code>.</li><li>No tab characters for indentation.</li></ol></div>
+<div class="page-card"><h2>Checklist when only some keys fail</h2><ul><li>The key in the script and the key in the file differ by one character (case matters).</li><li>A missing closing quote on an earlier line breaks the following entries.</li><li>The key is defined twice; for normal files the earlier-loaded definition is kept, so your later one may be ignored — see <a href="duplicate-localization.html">duplicate localization keys</a>.</li><li>Journal entries need extra keys such as <code>je_name_reason</code>; events need <code>.t</code>, <code>.d</code> and option keys.</li></ul></div>
+<div class="page-card"><h2>Overriding vanilla text</h2><p>To change existing vanilla text, put your file in a <code>replace</code> folder (both <code>localization/replace/english/</code> and <code>localization/english/replace/</code> are reported to work). Replacement entries override existing keys; ordinary files do not.</p></div>
+<div class="page-card"><h2>Checking automatically</h2><p>Paradox Doctor checks localization headers, entry shape, BOM presence and duplicate keys across the files you select, without uploading them. The community validator <em>vic3-tiger</em> is another option that checks localization against the rest of your script.</p></div>
+  <div class="page-card"><h2>FAQ</h2><h3>Does Victoria 3 need a BOM in localization files?</h3><p>Yes, save localization .yml files as UTF-8 with BOM. A missing BOM is a common reason a whole file does not load.</p><h3>Why does my text show in HOI4 but not Victoria 3?</h3><p>HOI4 uses the localisation folder and Victoria 3 uses localization. The folder must match the game.</p><h3>How do I change vanilla text without copying the whole file?</h3><p>Put only the changed keys in a file inside a replace folder.</p></div>
+  <div class="page-card"><h2>Related guides</h2><p><a href="duplicate-localization.html">Duplicate localization keys</a> · <a href="vic3-journal-events.html">Journal entries and events</a> · <a href="vic3-thousands-of-errors.html">Thousands of errors</a></p></div>
+</main>
+<footer><div><strong>Paradox Doctor</strong><span>Unofficial community tool. Not affiliated with Paradox Interactive.</span></div><nav><a href="../guides.html">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav></footer>
+</body>
+</html>

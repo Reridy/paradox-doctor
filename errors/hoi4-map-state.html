@@ -1,1 +1,48 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="HOI4 map and state troubleshooting for state IDs, province membership, strategic regions and map-loading crashes."><link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/hoi4-map-state.html"><title>HOI4 State and Province Errors — Paradox Doctor</title><link rel="stylesheet" href="../style.css"><script src="../analytics.js"></script></head><body data-game="hoi4"><header class="site-header"><a class="brand" href="../?game=hoi4"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=hoi4#workspace">Diagnose</a><a href="../guides.html">Guides</a></nav></header><main class="page"><p class="eyebrow">HOI4 MAP GUIDE</p><h1>State, province and strategic-region failures</h1><p>Map changes often touch several files at once. A state can look correct in isolation while its province membership conflicts elsewhere.</p><div class="page-card"><h2>High-signal checks</h2><ul><li>Every selected state has a unique state ID.</li><li>A province is not assigned to multiple selected states.</li><li>A province is not repeated across multiple selected strategic-region files.</li><li>New or split states have the expected category and history data.</li><li>Map changes are reproduced in debug mode with a fresh error.log.</li></ul><p>A missing <code>buildings</code> block is not automatically an error, so Paradox Doctor reports it only as a low-confidence review item.</p><div class="guide-cta"><a class="primary-btn" href="../?game=hoi4#workspace">Run HOI4 map checks</a></div></div></main><footer><div><strong>Paradox Doctor</strong></div><nav><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Checklist for Hearts of Iron IV state modding errors: provinces in two states, state ID gaps or duplicates, strategic regions, state localisation, buildings on wrong provinces and crashes after editing history/states.">
+  <meta property="og:title" content="HOI4 State and Province Errors: Modding Checklist — Paradox Doctor">
+  <meta property="og:description" content="Checklist for Hearts of Iron IV state modding errors: provinces in two states, state ID gaps or duplicates, strategic regions, state localisation, buildings on wrong provinces and crashes after editing history/states.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/hoi4-map-state.html">
+  <title>HOI4 State and Province Errors: Modding Checklist — Paradox Doctor</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "HOI4 state and province errors: a modding checklist", "description": "Checklist for Hearts of Iron IV state modding errors: provinces in two states, state ID gaps or duplicates, strategic regions, state localisation, buildings on wrong provinces and crashes after editing history/states.", "url": "https://reridy.github.io/paradox-doctor/errors/hoi4-map-state.html", "dateModified": "2026-12-11", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does HOI4 crash after I add a new state?", "acceptedAnswer": {"@type": "Answer", "text": "Most often a province is still listed in the old state, the new ID duplicates or skips a number, or a strategic region still lists the old layout."}}, {"@type": "Question", "name": "Why does my new state show STATE_999 on the map?", "acceptedAnswer": {"@type": "Answer", "text": "The localisation key STATE_999 is missing or its file did not load."}}, {"@type": "Question", "name": "Can I check the whole map with Paradox Doctor?", "acceptedAnswer": {"@type": "Answer", "text": "It checks the files you select. A clean scan of a partial folder does not prove the entire map is valid."}}]}]</script>
+  <script src="../language.js"></script>
+  <script src="../analytics.js" defer></script>
+</head>
+<body data-game="hoi4">
+<header class="site-header"><a class="brand" href="../?game=hoi4"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=hoi4#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></header>
+<main class="page">
+  <p class="eyebrow">HOI4 MAP GUIDE</p>
+  <h1>HOI4 state and province errors: a modding checklist</h1>
+  <p>State files in <code>history/states/</code> tie together provinces, ownership, buildings, manpower and localisation, and they must agree with the strategic regions in <code>map/strategicregions/</code>. A mistake that looks small in one file often shows up as a crash when the campaign starts, not as a clear log line.</p>
+  <p class="muted">Updated December 2026.</p>
+  <div class="page-card"><h2>Quick answer</h2><p>Check that every land province belongs to exactly one state and one strategic region, that state IDs are unique and have no gaps, and that each new state has a <code>STATE_&lt;id&gt;</code> localisation key. These three checks find most state-related crashes.</p><div class="guide-cta"><a class="primary-btn" href="../?game=hoi4#workspace">Scan states and strategic regions</a></div></div>
+<div class="page-card"><h2>What a state file contains</h2><pre><code>state = {
+    id = 999
+    name = "STATE_999"
+    manpower = 250000
+    state_category = town
+    provinces = { 1234 5678 }
+    history = {
+        owner = GER
+        add_core_of = GER
+        buildings = {
+            infrastructure = 2
+            1234 = { naval_base = 1 }
+        }
+    }
+}</code></pre><p>Province buildings such as <code>naval_base</code> reference a province ID that must be inside this state’s <code>provinces</code> list. <code>state_category</code> must exist in <code>common/state_category/</code>, and the owner tag must be a real country.</p></div>
+<div class="page-card"><h2>Checklist</h2><ol><li><strong>One state per province.</strong> When you split a state, remove the moved provinces from the old state. A province listed in two states is a classic crash cause.</li><li><strong>No unassigned land provinces.</strong> Every land province on the map needs a state.</li><li><strong>Unique, gap-free IDs.</strong> Two files with the same <code>id</code>, or skipping a number when adding a new state, are frequently reported causes of crashes at campaign start. Use the next unused number.</li><li><strong>One strategic region per province.</strong> Moved provinces must also be moved in <code>map/strategicregions/</code>.</li><li><strong>Localisation.</strong> Add <code>STATE_999:0 "Name"</code>; otherwise the map shows the raw key.</li><li><strong>Province buildings and victory points</strong> must reference provinces inside the same state.</li><li><strong>Coastal checks.</strong> Naval bases only on coastal provinces.</li></ol></div>
+<div class="page-card"><h2>Isolating a crash after a state edit</h2><p>If the game crashes only after you changed states, revert to the last working version and re-apply changes one state at a time. Paradox Doctor’s <a href="../regression.html">Regression Doctor</a> compares the working and broken project folders and ranks changed map and state files first. Its main scan reports duplicate state IDs, provinces assigned to multiple selected states, and duplicate province membership across selected strategic-region files.</p></div>
+<div class="page-card"><h2>If you used the in-game map editor (Nudge)</h2><p>Nudge writes generated files to your user directory. Make sure you copied the files you meant to keep into the mod and that stale generated files are not still being loaded from the user directory.</p></div>
+  <div class="page-card"><h2>FAQ</h2><h3>Why does HOI4 crash after I add a new state?</h3><p>Most often a province is still listed in the old state, the new ID duplicates or skips a number, or a strategic region still lists the old layout.</p><h3>Why does my new state show STATE_999 on the map?</h3><p>The localisation key STATE_999 is missing or its file did not load.</p><h3>Can I check the whole map with Paradox Doctor?</h3><p>It checks the files you select. A clean scan of a partial folder does not prove the entire map is valid.</p></div>
+  <div class="page-card"><h2>Related guides</h2><p><a href="hoi4-mod-crash-after-adding-state.html">Crash after adding a state</a> · <a href="hoi4-crash-same-date.html">Crash on the same date</a> · <a href="hoi4-error-log-guide.html">Reading error.log</a></p></div>
+</main>
+<footer><div><strong>Paradox Doctor</strong><span>Unofficial community tool. Not affiliated with Paradox Interactive.</span></div><nav><a href="../guides.html">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav></footer>
+</body>
+</html>

@@ -1,1 +1,54 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Victoria 3 journal-entry and event troubleshooting for duplicate IDs, references and project structure."><link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/vic3-journal-events.html"><title>Victoria 3 Journal Entry and Event Errors — Paradox Doctor</title><link rel="stylesheet" href="../style.css"><script src="../analytics.js"></script></head><body data-game="vic3"><header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a></nav></header><main class="page"><p class="eyebrow">VICTORIA 3 GUIDE</p><h1>Journal entries and event references</h1><p>Journal scripting becomes difficult when a reference comes from vanilla or another dependency. A missing ID in your own project is not automatically a broken reference.</p><div class="page-card"><h2>What Paradox Doctor checks</h2><ul><li>Duplicate selected journal-entry keys</li><li>Duplicate selected event IDs</li><li>Journal-to-event references that are not found in the project</li><li>Optional lookup in a locally selected vanilla/dependency reference folder</li><li>Suspicious <code>timeout = 0</code> usage as a heuristic, not a definite error</li></ul><p>When a reference is absent and no dependency context is loaded, the finding stays low- or medium-confidence.</p><div class="guide-cta"><a class="primary-btn" href="../?game=vic3#workspace">Scan Victoria 3 project</a><a class="secondary-btn" href="vic3-scope.html">Scope guide</a></div></div></main><footer><div><strong>Paradox Doctor</strong></div><nav><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Reference for Victoria 3 journal entry and event modding errors: required files and keys, event namespaces and IDs, duplicate IDs, localization keys and how a journal entry calls an event.">
+  <meta property="og:title" content="Victoria 3 Journal Entry and Event Errors — Modding Reference — Paradox Doctor">
+  <meta property="og:description" content="Reference for Victoria 3 journal entry and event modding errors: required files and keys, event namespaces and IDs, duplicate IDs, localization keys and how a journal entry calls an event.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/vic3-journal-events.html">
+  <title>Victoria 3 Journal Entry and Event Errors — Modding Reference — Paradox Doctor</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Victoria 3 journal entry and event errors", "description": "Reference for Victoria 3 journal entry and event modding errors: required files and keys, event namespaces and IDs, duplicate IDs, localization keys and how a journal entry calls an event.", "url": "https://reridy.github.io/paradox-doctor/errors/vic3-journal-events.html", "dateModified": "2026-12-11", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my Victoria 3 journal entry not appear?", "acceptedAnswer": {"@type": "Answer", "text": "Usually nothing calls add_journal_entry for it, the file has a parser error, or its visibility conditions are never true in the scope where it runs."}}, {"@type": "Question", "name": "What is an event namespace?", "acceptedAnswer": {"@type": "Answer", "text": "The prefix of event IDs, declared with namespace = name at the top of each event file. IDs must look like name.1, name.2 and so on."}}, {"@type": "Question", "name": "Why does my journal entry show a raw key?", "acceptedAnswer": {"@type": "Answer", "text": "The localization key with the same name as the entry is missing, or the localization file failed to load."}}]}]</script>
+  <script src="../language.js"></script>
+  <script src="../analytics.js" defer></script>
+</head>
+<body data-game="vic3">
+<header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></header>
+<main class="page">
+  <p class="eyebrow">VICTORIA 3 SCRIPT GUIDE</p>
+  <h1>Victoria 3 journal entry and event errors</h1>
+  <p>Journal entries live in <code>common/journal_entries/</code>, events in <code>events/</code>. They fail in predictable ways: a mistyped ID, an event namespace that is never declared, a duplicate ID that hides one definition, or missing localization that makes the entry look broken even when the script works.</p>
+  <p class="muted">Updated December 2026.</p>
+  <div class="page-card"><h2>Quick answer</h2><p>Confirm the event file declares its <code>namespace</code>, that every event ID is unique and written as <code>namespace.number</code>, that the journal entry is actually added with <code>add_journal_entry</code>, and that the required localization keys exist.</p><div class="guide-cta"><a class="primary-btn" href="../?game=vic3#workspace">Scan journal entries and events</a></div></div>
+<div class="page-card"><h2>Minimal working pair</h2><pre><code># common/journal_entries/my_mod_journal_entries.txt
+je_my_reform = {
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
+    group = je_group_internal_affairs
+    complete = {
+        has_law = law_type:law_universal_suffrage
+    }
+    on_complete = {
+        trigger_event = { id = my_mod.1 }
+    }
+}
+
+# events/my_mod_events.txt
+namespace = my_mod
+
+my_mod.1 = {
+    type = country_event
+    title = my_mod.1.t
+    desc = my_mod.1.d
+    option = { name = my_mod.1.a }
+}</code></pre><p>The entry is started from any effect with <code>add_journal_entry = { type = je_my_reform }</code>. Copy the <code>icon</code> path and <code>group</code> from a vanilla entry in your current game version, because those values change between versions.</p></div>
+<div class="page-card"><h2>Common failures</h2><ul><li><strong>Namespace not declared.</strong> Every event file needs <code>namespace = my_mod</code> at the top, matching the prefix of its event IDs.</li><li><strong>Duplicate event or journal IDs.</strong> Two definitions with the same ID — often from copy-paste — mean only one is used.</li><li><strong>Typo in the event ID.</strong> <code>my_mod.01</code> and <code>my_mod.1</code> are not the same ID.</li><li><strong>Wrong event scope.</strong> A <code>country_event</code> triggered from a state or character scope will not run as expected; check where <code>trigger_event</code> is called.</li><li><strong>Entry never added.</strong> If nothing calls <code>add_journal_entry</code>, the entry exists but never appears.</li><li><strong>Missing localization.</strong> Journal entries need at least <code>je_my_reform</code> and usually <code>je_my_reform_reason</code>; events need <code>.t</code>, <code>.d</code> and option keys.</li></ul></div>
+<div class="page-card"><h2>Debugging order</h2><ol><li>Fix parser errors in the journal and event files first.</li><li>Check that each referenced ID exists exactly once.</li><li>Check scopes and saved scopes used inside the entry — see <a href="vic3-scope.html">unset or wrong scope</a>.</li><li>Then check conditions like <code>complete</code>, <code>fail</code> and <code>timeout</code> in game.</li></ol></div>
+<div class="page-card"><h2>What Paradox Doctor checks</h2><p>It reports duplicate journal-entry keys and event IDs across the files you select, flags journal-to-event references that do not match any selected event, and can look them up in a locally selected vanilla or dependency folder so vanilla events are not reported as missing.</p></div>
+  <div class="page-card"><h2>FAQ</h2><h3>Why does my Victoria 3 journal entry not appear?</h3><p>Usually nothing calls add_journal_entry for it, the file has a parser error, or its visibility conditions are never true in the scope where it runs.</p><h3>What is an event namespace?</h3><p>The prefix of event IDs, declared with namespace = name at the top of each event file. IDs must look like name.1, name.2 and so on.</p><h3>Why does my journal entry show a raw key?</h3><p>The localization key with the same name as the entry is missing, or the localization file failed to load.</p></div>
+  <div class="page-card"><h2>Related guides</h2><p><a href="vic3-journal-entry-not-working.html">Journal entry not working</a> · <a href="vic3-scope.html">Unset or wrong scope</a> · <a href="vic3-localization.html">Localization not showing</a></p></div>
+</main>
+<footer><div><strong>Paradox Doctor</strong><span>Unofficial community tool. Not affiliated with Paradox Interactive.</span></div><nav><a href="../guides.html">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav></footer>
+</body>
+</html>

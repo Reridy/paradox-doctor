@@ -1,1 +1,51 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Victoria 3 state-region and map troubleshooting for duplicate province membership and map-loading failures."><link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/vic3-map-state.html"><title>Victoria 3 State Region Errors — Paradox Doctor</title><link rel="stylesheet" href="../style.css"><script src="../analytics.js"></script></head><body data-game="vic3"><header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a></nav></header><main class="page"><p class="eyebrow">VICTORIA 3 MAP GUIDE</p><h1>State-region and province failures</h1><p>Map-loading problems can come from incomplete region definitions or province membership that conflicts across the selected state-region files.</p><div class="page-card"><h2>Checks worth doing first</h2><ul><li>Each selected state-region key is unique.</li><li>Each selected state region has a province membership block.</li><li>The same province token is not unintentionally repeated across selected state regions.</li><li>Map changes are tested with only the target mod and required dependencies enabled.</li><li>A fresh error.log is captured after each reproduction.</li></ul><p>Because partial map selections are common, Paradox Doctor avoids pretending that a partial folder proves the entire map is valid.</p><div class="guide-cta"><a class="primary-btn" href="../?game=vic3#workspace">Run Victoria 3 map checks</a></div></div></main><footer><div><strong>Paradox Doctor</strong></div><nav><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Checklist for Victoria 3 state region modding errors: provinces in two state regions, history/states create_state mismatches, unique IDs, strategic regions and localization for new states.">
+  <meta property="og:title" content="Victoria 3 State Region Errors: Modding Checklist — Paradox Doctor">
+  <meta property="og:description" content="Checklist for Victoria 3 state region modding errors: provinces in two state regions, history/states create_state mismatches, unique IDs, strategic regions and localization for new states.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/vic3-map-state.html">
+  <title>Victoria 3 State Region Errors: Modding Checklist — Paradox Doctor</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Victoria 3 state region and province errors", "description": "Checklist for Victoria 3 state region modding errors: provinces in two state regions, history/states create_state mismatches, unique IDs, strategic regions and localization for new states.", "url": "https://reridy.github.io/paradox-doctor/errors/vic3-map-state.html", "dateModified": "2026-12-11", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Victoria 3 crash after I split a state region?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a province is still listed in the old region, or history/states still assigns it under the old region name."}}, {"@type": "Question", "name": "Where is state ownership defined in Victoria 3?", "acceptedAnswer": {"@type": "Answer", "text": "In history/states, using create_state blocks inside each s:STATE_NAME entry."}}, {"@type": "Question", "name": "Why does my new state show STATE_MY_REGION on the map?", "acceptedAnswer": {"@type": "Answer", "text": "The localization key for the state region is missing or its file did not load."}}]}]</script>
+  <script src="../language.js"></script>
+  <script src="../analytics.js" defer></script>
+</head>
+<body data-game="vic3">
+<header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></header>
+<main class="page">
+  <p class="eyebrow">VICTORIA 3 MAP GUIDE</p>
+  <h1>Victoria 3 state region and province errors</h1>
+  <p>Victoria 3 splits map data across several places: state regions in <code>map_data/state_regions/</code>, ownership in <code>history/states/</code>, and strategic regions in <code>common/strategic_regions/</code>. Most map crashes and “missing province” errors come from these files disagreeing about which province belongs where.</p>
+  <p class="muted">Updated December 2026.</p>
+  <div class="page-card"><h2>Quick answer</h2><p>Make sure each province (written as a hex colour like <code>"x1A2B3C"</code>) appears in exactly one state region, that every province in a <code>create_state</code> block belongs to that state region, and that each state region has a unique <code>id</code> and localization.</p><div class="guide-cta"><a class="primary-btn" href="../?game=vic3#workspace">Scan state regions</a></div></div>
+<div class="page-card"><h2>How the pieces fit</h2><pre><code># map_data/state_regions/my_regions.txt
+STATE_MY_REGION = {
+    id = 900
+    subsistence_building = "building_subsistence_farms"
+    provinces = { "x1A2B3C" "x4D5E6F" }
+    arable_land = 20
+    arable_resources = { "bg_wheat_farms" }
+}
+
+# history/states/my_states.txt
+STATES = {
+    s:STATE_MY_REGION = {
+        create_state = {
+            country = c:GBR
+            owned_provinces = { "x1A2B3C" "x4D5E6F" }
+        }
+        add_homeland = cu:british
+    }
+}</code></pre><p>Copy current field names from a vanilla state region in your game version before relying on this sketch; keys such as resources and naval exits change over time.</p></div>
+<div class="page-card"><h2>Checklist</h2><ol><li><strong>One state region per province.</strong> Moving provinces means removing them from the old state region.</li><li><strong>Owned provinces match.</strong> Every province in <code>owned_provinces</code> must belong to the <code>s:</code> state region it is listed under.</li><li><strong>Every province owned or intentionally unowned.</strong> Check history after splitting a region.</li><li><strong>Unique IDs.</strong> No two state regions may share an <code>id</code>.</li><li><strong>Strategic regions</strong> list the new state region and no longer list a removed one.</li><li><strong>Localization</strong> for <code>STATE_MY_REGION</code> exists, or the map shows the raw key.</li><li><strong>Province IDs copied, not retyped.</strong> Province IDs are hex colours from the province map; copy them from your map tool or vanilla files instead of typing them by hand.</li></ol></div>
+<div class="page-card"><h2>Isolating the problem</h2><p>Compare the last working version with the current one. Paradox Doctor’s <a href="../regression.html">Regression Doctor</a> ranks changed map and history files, and the main scan reports duplicate state-region IDs and provinces listed in more than one selected state region.</p></div>
+  <div class="page-card"><h2>FAQ</h2><h3>Why does Victoria 3 crash after I split a state region?</h3><p>Usually a province is still listed in the old region, or history/states still assigns it under the old region name.</p><h3>Where is state ownership defined in Victoria 3?</h3><p>In history/states, using create_state blocks inside each s:STATE_NAME entry.</p><h3>Why does my new state show STATE_MY_REGION on the map?</h3><p>The localization key for the state region is missing or its file did not load.</p></div>
+  <div class="page-card"><h2>Related guides</h2><p><a href="vic3-thousands-of-errors.html">Thousands of errors</a> · <a href="vic3-localization.html">Localization not showing</a> · <a href="hoi4-map-state.html">HOI4 state errors</a></p></div>
+</main>
+<footer><div><strong>Paradox Doctor</strong><span>Unofficial community tool. Not affiliated with Paradox Interactive.</span></div><nav><a href="../guides.html">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav></footer>
+</body>
+</html>
