@@ -47,7 +47,7 @@
   <main>
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-kicker"><span id="heroGameBadge">HOI4</span><span>Local-first diagnostics</span></div>
-      <h1 id="heroTitle">Find what broke your mod.</h1>
+      <h1 id="heroTitle">Find what broke your mod</h1>
       <p id="heroCopy">Scan a Hearts of Iron IV project and a fresh <code>error.log</code>. Paradox Doctor groups repeated engine noise, checks common cross-file mistakes, and tells you what to investigate first.</p>
       <div class="hero-actions"><a class="primary-btn" href="#workspace">Open diagnostic workspace</a><a class="quiet-link" href="#howItWorks">How it works</a></div>
       <div class="hero-trust" aria-label="Product properties"><span>Runs in your browser</span><span>No account</span><span>No project upload</span><span>HOI4 + Victoria 3</span></div>
@@ -56,7 +56,7 @@
     <span id="scanner" class="anchor-alias" aria-hidden="true"></span>
     <section id="workspace" class="workspace" aria-labelledby="workspaceTitle">
       <div class="workspace-head">
-        <div><p class="eyebrow">DIAGNOSTIC WORKSPACE</p><h2 id="workspaceTitle"><span id="workspaceGameName">Hearts of Iron IV</span></h2><p class="subtle">Add a project folder, an error.log, or both. One diagnosis combines all available context.</p></div>
+        <div><p class="eyebrow">Diagnostic workspace</p><h2 id="workspaceTitle"><span id="workspaceGameName">Hearts of Iron IV</span></h2><p class="subtle">Add a project folder, an error.log, or both. One diagnosis combines all available context.</p></div>
         <button id="clearWorkspaceBtn" class="ghost-btn" type="button">Clear workspace</button>
       </div>
 
@@ -64,8 +64,8 @@
         <section class="input-card" aria-labelledby="projectInputTitle">
           <div class="input-card-head"><span class="step">1</span><div><h3 id="projectInputTitle">Mod project</h3><p>Best for cross-file IDs, localization, paths, states and references.</p></div></div>
           <div class="picker-row">
-            <label class="picker primary-picker"><input id="folderInput" type="file" webkitdirectory directory multiple><span class="picker-icon">▣</span><span><strong>Choose project folder</strong><small>Recommended</small></span></label>
-            <label class="picker"><input id="fileInput" type="file" multiple accept=".txt,.yml,.yaml,.log,.mod,.json,.gui,.asset,.csv"><span class="picker-icon">＋</span><span><strong>Choose files</strong><small>Fallback / partial scan</small></span></label>
+            <label class="picker primary-picker"><input id="folderInput" type="file" webkitdirectory directory multiple><span class="picker-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><span><strong>Choose project folder</strong><small>Recommended</small></span></label>
+            <label class="picker"><input id="fileInput" type="file" multiple accept=".txt,.yml,.yaml,.log,.mod,.json,.gui,.asset,.csv"><span class="picker-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></span><span><strong>Choose files</strong><small>Fallback / partial scan</small></span></label>
           </div>
           <div id="projectStatus" class="input-status">No project files selected.</div>
           <div id="projectSummary" class="chips hidden" aria-live="polite"></div>
@@ -74,14 +74,14 @@
 
         <section class="input-card" aria-labelledby="logInputTitle">
           <div class="input-card-head"><span class="step">2</span><div><h3 id="logInputTitle">error.log</h3><p>A fresh log helps distinguish the actual failure from unrelated warnings.</p></div></div>
-          <label id="logDropZone" class="log-picker"><input id="logFileInput" type="file" accept=".log,.txt,text/plain"><span class="picker-icon">↥</span><span><strong>Choose or drop error.log</strong><small id="logFileLabel">No log file selected</small></span></label>
-          <details class="paste-log"><summary>Paste log text instead</summary><textarea id="logInput" spellcheck="false" placeholder="Paste error.log here…"></textarea></details>
+          <label id="logDropZone" class="log-picker"><input id="logFileInput" type="file" accept=".log,.txt,text/plain"><span class="picker-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span><span><strong>Choose or drop error.log</strong><small id="logFileLabel">No log file selected</small></span></label>
+          <details class="paste-log"><summary>Paste log text instead</summary><textarea id="logInput" spellcheck="false" placeholder="Paste error.log here"></textarea></details>
           <div class="inline-actions"><button id="logLocationBtn" class="text-btn" type="button">Where is error.log?</button><button id="clearLogBtn" class="text-btn hidden" type="button">Remove log</button></div>
         </section>
       </div>
 
       <details class="advanced" id="advancedContext">
-        <summary><span><strong>Advanced context</strong><small>Regression baseline, vanilla/dependency reference, current game version</small></span><span aria-hidden="true">⌄</span></summary>
+        <summary><span><strong>Advanced context</strong><small>Regression baseline, vanilla/dependency reference, current game version</small></span><span class="advanced-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
         <div class="advanced-grid">
           <section class="advanced-card"><h3>Regression baseline</h3><p>Paradox Doctor can mark findings that did not exist in a previous stable scan.</p><div id="baselineStatus" class="mini-status">No baseline saved for this game.</div><div class="button-row"><button id="importBaselineBtn" class="secondary-btn small-btn" type="button">Import JSON</button><input id="baselineInput" class="visually-hidden" type="file" accept=".json,application/json"><button id="clearBaselineBtn" class="ghost-btn small-btn" type="button" disabled>Clear baseline</button></div></section>
           <section class="advanced-card"><h3>Reference folder <span class="optional">optional</span></h3><p>Compare with local vanilla or dependency files to identify exact-path overrides and unresolved references.</p><label class="mini-picker"><input id="referenceInput" type="file" webkitdirectory directory multiple><strong>Choose reference folder</strong><span id="referenceStatus">Nothing loaded</span></label></section>
@@ -98,7 +98,7 @@
 
     <section id="results" class="results hidden" aria-labelledby="resultsTitle">
       <div class="results-summary">
-        <div class="diagnosis-state"><span id="statusDot" class="status-dot"></span><div><p class="eyebrow">DIAGNOSIS</p><h2 id="resultsTitle">Ready to review</h2><p id="resultsSubtitle" class="subtle"></p></div></div>
+        <div class="diagnosis-state"><span id="statusDot" class="status-dot"></span><div><p class="eyebrow">Diagnosis</p><h2 id="resultsTitle">Ready to review</h2><p id="resultsSubtitle" class="subtle"></p></div></div>
         <div class="summary-counts"><div><strong id="rootCount">0</strong><span>likely roots</span></div><div><strong id="errorCount">0</strong><span>errors</span></div><div><strong id="warningCount">0</strong><span>warnings</span></div><div><strong id="noteCount">0</strong><span>notes</span></div></div>
       </div>
 
@@ -107,7 +107,7 @@
 
       <div class="results-controls">
         <div class="filters" role="group" aria-label="Result filters"><button class="filter active" data-severity="all" type="button">All</button><button class="filter" data-severity="root" type="button">Likely roots</button><button class="filter" data-severity="error" type="button">Errors</button><button class="filter" data-severity="warning" type="button">Warnings</button><button class="filter" data-severity="info" type="button">Notes</button></div>
-        <div class="result-tools"><label class="search-box"><span class="visually-hidden">Search findings</span><input id="searchInput" type="search" placeholder="Search findings…"></label><label class="select-label"><span class="visually-hidden">Category</span><select id="categoryFilter"><option value="all">All categories</option></select></label></div>
+        <div class="result-tools"><label class="search-box"><span class="visually-hidden">Search findings</span><input id="searchInput" type="search" placeholder="Search findings"></label><label class="select-label"><span class="visually-hidden">Category</span><select id="categoryFilter"><option value="all">All categories</option></select></label></div>
         <div class="view-toggles"><label><input id="newOnlyToggle" type="checkbox"> New since baseline</label><label><input id="showIgnoredToggle" type="checkbox"> Show ignored</label></div>
       </div>
 
@@ -121,7 +121,7 @@
     </section>
 
     <section id="howItWorks" class="explain-section">
-      <div class="section-heading"><div><p class="eyebrow">WHAT THIS TOOL DOES</p><h2>Useful signals, with limits made clear.</h2></div><p>Paradox Doctor combines deterministic checks with clearly labelled heuristics. A clean scan is not proof that a mod is bug-free.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">What this tool does</p><h2>Useful signals, with limits made clear.</h2></div><p>Paradox Doctor combines deterministic checks with clearly labelled heuristics. A clean scan is not proof that a mod is bug-free.</p></div>
       <div class="explain-grid"><article><span class="explain-number">01</span><h3>Parse the project</h3><p>Inspect text-based mod files, localization, IDs, references and game-specific structures.</p></article><article><span class="explain-number">02</span><h3>Reduce log noise</h3><p>Collapse repeated engine messages and preserve the most useful source location we can extract.</p></article><article><span class="explain-number">03</span><h3>Prioritize action</h3><p>High-confidence structural problems appear before low-confidence heuristics and informational notes.</p></article></div>
     </section>
 
@@ -130,14 +130,14 @@
     <section class="feedback-strip"><div><strong>Two mods conflict only when enabled together?</strong><span>Compare file overrides, IDs, localization keys and replace_path before guessing at load order.</span></div><a class="secondary-btn" href="compatibility.html">Check mod compatibility</a></section>
 
     <section class="guides-section" id="guides">
-      <div class="section-heading"><div><p class="eyebrow">GUIDES</p><h2 id="guideHeading">Common HOI4 problems</h2></div><a class="quiet-link" href="guides.html">View all guides →</a></div>
+      <div class="section-heading"><div><p class="eyebrow">Guides</p><h2 id="guideHeading">Common HOI4 problems</h2></div><a class="quiet-link" href="guides.html">View all guides →</a></div>
       <div id="guideGrid" class="guide-grid"></div>
     </section>
 
     <section class="feedback-strip"><div><strong>Did the scanner miss the real problem?</strong><span>Real modding cases are more useful than guesses about what to build next.</span></div><a class="secondary-btn" href="feedback.html">Share a case</a></section>
   </main>
 
-  <dialog id="logDialog" class="dialog"><div class="dialog-head"><div><p class="eyebrow">ERROR.LOG</p><h2>Typical location</h2></div><button id="closeLogDialog" class="icon-btn" type="button" aria-label="Close">×</button></div><p id="logPathText" class="path-box"></p><p class="subtle">Reproduce the problem once, then use the fresh log before another launch changes it.</p></dialog>
+  <dialog id="logDialog" class="dialog"><div class="dialog-head"><div><p class="eyebrow">error.log</p><h2>Typical location</h2></div><button id="closeLogDialog" class="icon-btn" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><p id="logPathText" class="path-box"></p><p class="subtle">Reproduce the problem once, then use the fresh log before another launch changes it.</p></dialog>
 
   <footer><div><strong>Paradox Doctor</strong><span>Unofficial community tool. Not affiliated with Paradox Interactive.</span></div><nav aria-label="Footer"><a href="regression.html">Regression</a><a href="compatibility.html">Compatibility</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="feedback.html">Feedback</a><a href="privacy.html">Privacy</a><a href="tools.html">Tools</a><a href="https://github.com/Reridy/paradox-doctor" target="_blank" rel="noopener">GitHub</a></nav></footer>
   <script src="app-core.js"></script>

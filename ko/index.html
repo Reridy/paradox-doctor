@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="ko" href="https://reridy.github.io/paradox-doctor/ko/">
   <link rel="alternate" hreflang="x-default" href="https://reridy.github.io/paradox-doctor/">
   <title>Paradox Doctor — HOI4 & Victoria 3 모드 오류 진단</title>
-  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../style.css">
   <script src="../language.js"></script>
   <script src="../analytics.js"></script>
   <script type="application/ld+json">
@@ -47,7 +47,7 @@
   <main>
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-kicker"><span id="heroGameBadge">HOI4</span><span>브라우저에서 로컬 진단</span></div>
-      <h1 id="heroTitle">모드가 왜 망가졌는지 찾아보세요.</h1>
+      <h1 id="heroTitle">모드가 왜 망가졌는지 찾아보세요</h1>
       <p id="heroCopy">Hearts of Iron IV 프로젝트와 최신 <code>error.log</code>를 검사하세요. Paradox Doctor가 반복되는 엔진 메시지를 묶고, 파일 간 흔한 오류를 확인해 무엇부터 조사해야 할지 우선순위를 보여줍니다.</p>
       <div class="hero-actions"><a class="primary-btn" href="#workspace">진단 도구 열기</a><a class="quiet-link" href="#howItWorks">작동 방식</a></div>
       <div class="hero-trust" aria-label="제품 특성"><span>브라우저에서 실행</span><span>계정 불필요</span><span>프로젝트 업로드 없음</span><span>HOI4 + Victoria 3</span></div>
@@ -64,8 +64,8 @@
         <section class="input-card" aria-labelledby="projectInputTitle">
           <div class="input-card-head"><span class="step">1</span><div><h3 id="projectInputTitle">모드 프로젝트</h3><p>파일 간 ID, 현지화, 경로, state와 참조 문제를 확인하는 데 가장 좋습니다.</p></div></div>
           <div class="picker-row">
-            <label class="picker primary-picker"><input id="folderInput" type="file" webkitdirectory directory multiple><span class="picker-icon">▣</span><span><strong>프로젝트 폴더 선택</strong><small>권장</small></span></label>
-            <label class="picker"><input id="fileInput" type="file" multiple accept=".txt,.yml,.yaml,.log,.mod,.json,.gui,.asset,.csv"><span class="picker-icon">＋</span><span><strong>파일 선택</strong><small>일부 파일만 검사할 때</small></span></label>
+            <label class="picker primary-picker"><input id="folderInput" type="file" webkitdirectory directory multiple><span class="picker-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><span><strong>프로젝트 폴더 선택</strong><small>권장</small></span></label>
+            <label class="picker"><input id="fileInput" type="file" multiple accept=".txt,.yml,.yaml,.log,.mod,.json,.gui,.asset,.csv"><span class="picker-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></span><span><strong>파일 선택</strong><small>일부 파일만 검사할 때</small></span></label>
           </div>
           <div id="projectStatus" class="input-status">프로젝트 파일이 선택되지 않았습니다.</div>
           <div id="projectSummary" class="chips hidden" aria-live="polite"></div>
@@ -74,14 +74,14 @@
 
         <section class="input-card" aria-labelledby="logInputTitle">
           <div class="input-card-head"><span class="step">2</span><div><h3 id="logInputTitle">error.log</h3><p>최신 로그를 함께 사용하면 실제 오류와 관련 없는 경고를 구분하는 데 도움이 됩니다.</p></div></div>
-          <label id="logDropZone" class="log-picker"><input id="logFileInput" type="file" accept=".log,.txt,text/plain"><span class="picker-icon">↥</span><span><strong>error.log 선택 또는 드롭</strong><small id="logFileLabel">로그 파일이 선택되지 않음</small></span></label>
-          <details class="paste-log"><summary>대신 로그 텍스트 붙여넣기</summary><textarea id="logInput" spellcheck="false" placeholder="error.log 내용을 여기에 붙여넣으세요…"></textarea></details>
+          <label id="logDropZone" class="log-picker"><input id="logFileInput" type="file" accept=".log,.txt,text/plain"><span class="picker-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></span><span><strong>error.log 선택 또는 드롭</strong><small id="logFileLabel">로그 파일이 선택되지 않음</small></span></label>
+          <details class="paste-log"><summary>대신 로그 텍스트 붙여넣기</summary><textarea id="logInput" spellcheck="false" placeholder="error.log 내용을 여기에 붙여넣으세요"></textarea></details>
           <div class="inline-actions"><button id="logLocationBtn" class="text-btn" type="button">error.log는 어디에 있나요?</button><button id="clearLogBtn" class="text-btn hidden" type="button">로그 제거</button></div>
         </section>
       </div>
 
       <details class="advanced" id="advancedContext">
-        <summary><span><strong>고급 컨텍스트</strong><small>회귀 기준점, 바닐라/의존성 reference, 현재 게임 버전</small></span><span aria-hidden="true">⌄</span></summary>
+        <summary><span><strong>고급 컨텍스트</strong><small>회귀 기준점, 바닐라/의존성 reference, 현재 게임 버전</small></span><span class="advanced-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
         <div class="advanced-grid">
           <section class="advanced-card"><h3>회귀 기준점</h3><p>이전 정상 진단에 없었던 새 결과를 표시할 수 있습니다.</p><div id="baselineStatus" class="mini-status">이 게임에 저장된 기준점이 없습니다.</div><div class="button-row"><button id="importBaselineBtn" class="secondary-btn small-btn" type="button">JSON 가져오기</button><input id="baselineInput" class="visually-hidden" type="file" accept=".json,application/json"><button id="clearBaselineBtn" class="ghost-btn small-btn" type="button" disabled>기준점 삭제</button></div></section>
           <section class="advanced-card"><h3>Reference 폴더 <span class="optional">선택 사항</span></h3><p>로컬 바닐라 또는 의존성 파일과 비교해 같은 경로의 override와 해결되지 않은 참조를 확인합니다.</p><label class="mini-picker"><input id="referenceInput" type="file" webkitdirectory directory multiple><strong>Reference 폴더 선택</strong><span id="referenceStatus">불러온 항목 없음</span></label></section>
@@ -107,7 +107,7 @@
 
       <div class="results-controls">
         <div class="filters" role="group" aria-label="결과 필터"><button class="filter active" data-severity="all" type="button">전체</button><button class="filter" data-severity="root" type="button">유력 원인</button><button class="filter" data-severity="error" type="button">오류</button><button class="filter" data-severity="warning" type="button">경고</button><button class="filter" data-severity="info" type="button">참고</button></div>
-        <div class="result-tools"><label class="search-box"><span class="visually-hidden">결과 검색</span><input id="searchInput" type="search" placeholder="결과 검색…"></label><label class="select-label"><span class="visually-hidden">카테고리</span><select id="categoryFilter"><option value="all">모든 카테고리</option></select></label></div>
+        <div class="result-tools"><label class="search-box"><span class="visually-hidden">결과 검색</span><input id="searchInput" type="search" placeholder="결과 검색"></label><label class="select-label"><span class="visually-hidden">카테고리</span><select id="categoryFilter"><option value="all">모든 카테고리</option></select></label></div>
         <div class="view-toggles"><label><input id="newOnlyToggle" type="checkbox"> 기준점 이후 신규만</label><label><input id="showIgnoredToggle" type="checkbox"> 무시한 결과 표시</label></div>
       </div>
 
@@ -137,7 +137,7 @@
     <section class="feedback-strip"><div><strong>스캐너가 실제 문제를 놓쳤나요?</strong><span>실제 모딩 사례는 다음 기능을 정하는 데 가장 유용한 자료입니다.</span></div><a class="secondary-btn" href="../feedback.html">사례 공유</a></section>
   </main>
 
-  <dialog id="logDialog" class="dialog"><div class="dialog-head"><div><p class="eyebrow">ERROR.LOG</p><h2>일반적인 위치</h2></div><button id="closeLogDialog" class="icon-btn" type="button" aria-label="닫기">×</button></div><p id="logPathText" class="path-box"></p><p class="subtle">문제를 한 번 재현한 직후의 최신 로그를 사용하세요. 다시 실행하면 로그 내용이 달라질 수 있습니다.</p></dialog>
+  <dialog id="logDialog" class="dialog"><div class="dialog-head"><div><p class="eyebrow">error.log</p><h2>일반적인 위치</h2></div><button id="closeLogDialog" class="icon-btn" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><p id="logPathText" class="path-box"></p><p class="subtle">문제를 한 번 재현한 직후의 최신 로그를 사용하세요. 다시 실행하면 로그 내용이 달라질 수 있습니다.</p></dialog>
 
   <footer><div><strong>Paradox Doctor</strong><span>비공식 커뮤니티 도구이며 Paradox Interactive와 제휴 관계가 없습니다.</span></div><nav aria-label="하단 탐색"><a href="../regression.html">Regression</a><a href="../compatibility.html">Compatibility</a><a href="../guides.html">Guides</a><a href="../about.html">About</a><a href="../feedback.html">Feedback</a><a href="../privacy.html">Privacy</a><a href="../tools.html">Tools</a><a href="https://github.com/Reridy/paradox-doctor" target="_blank" rel="noopener">GitHub</a></nav></footer>
   <script src="../app-core.js"></script>

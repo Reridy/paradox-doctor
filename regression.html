@@ -30,7 +30,7 @@
     </section>
 
     <section id="regressionWorkspace" class="workspace regression-workspace" aria-labelledby="regressionTitle">
-      <div class="workspace-head"><div><p class="eyebrow">PROJECT REGRESSION DOCTOR</p><h2 id="regressionTitle">Compare two project versions</h2><p class="subtle">Use the entire mod root for both versions so relative paths line up correctly.</p></div><button id="regClearBtn" class="ghost-btn" type="button">Clear comparison</button></div>
+      <div class="workspace-head"><div><p class="eyebrow">Project regression doctor</p><h2 id="regressionTitle">Compare two project versions</h2><p class="subtle">Use the entire mod root for both versions so relative paths line up correctly.</p></div><button id="regClearBtn" class="ghost-btn" type="button">Clear comparison</button></div>
 
       <div class="reg-input-grid">
         <section class="input-card reg-version-card">
@@ -54,7 +54,7 @@
 
     <section id="regResults" class="results hidden" aria-labelledby="regResultsTitle">
       <div class="results-summary">
-        <div class="diagnosis-state"><span class="status-dot warn"></span><div><p class="eyebrow">REGRESSION ANALYSIS</p><h2 id="regResultsTitle">Changed files ranked by suspicion</h2><p id="regResultsSubtitle" class="subtle"></p></div></div>
+        <div class="diagnosis-state"><span class="status-dot warn"></span><div><p class="eyebrow">Regression analysis</p><h2 id="regResultsTitle">Changed files ranked by suspicion</h2><p id="regResultsSubtitle" class="subtle"></p></div></div>
         <div class="summary-counts"><div><strong id="changedCount">0</strong><span>modified</span></div><div><strong id="addedCount">0</strong><span>added</span></div><div><strong id="removedCount">0</strong><span>removed</span></div><div><strong id="logMatchedCount">0</strong><span>log matches</span></div></div>
       </div>
 
@@ -62,7 +62,7 @@
 
       <div class="results-controls">
         <div class="filters" role="group" aria-label="Change filters"><button class="filter active" data-change="all" type="button">All</button><button class="filter" data-change="modified" type="button">Modified</button><button class="filter" data-change="added" type="button">Added</button><button class="filter" data-change="removed" type="button">Removed</button></div>
-        <div class="result-tools"><label class="search-box"><span class="visually-hidden">Search changed files</span><input id="regSearch" type="search" placeholder="Search changed files…"></label></div>
+        <div class="result-tools"><label class="search-box"><span class="visually-hidden">Search changed files</span><input id="regSearch" type="search" placeholder="Search changed files"></label></div>
       </div>
 
       <div id="regList" class="reg-list"></div>
@@ -72,7 +72,7 @@
     </section>
 
     <section class="explain-section">
-      <div class="section-heading"><div><p class="eyebrow">HOW RANKING WORKS</p><h2>A suspect list, not a verdict.</h2></div><p>The tool does not claim the top file caused the bug. It prioritizes files using reproducible signals and shows the reasons for each ranking.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">How ranking works</p><h2>A suspect list, not a verdict.</h2></div><p>The tool does not claim the top file caused the bug. It prioritizes files using reproducible signals and shows the reasons for each ranking.</p></div>
       <div class="explain-grid"><article><span class="explain-number">01</span><h3>Find actual changes</h3><p>Added, removed, and text-modified files are compared by relative project path.</p></article><article><span class="explain-number">02</span><h3>Look for risky changes</h3><p>Structural imbalance, removed IDs, and game-sensitive folders increase suspicion.</p></article><article><span class="explain-number">03</span><h3>Correlate error.log</h3><p>If the fresh log mentions the changed path or its subsystem, that change moves higher.</p></article></div>
     </section>
   </main>
