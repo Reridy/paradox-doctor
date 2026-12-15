@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="호이4 모드에서 글자 대신 FOCUS_NAME 같은 키가 그대로 보일 때 현지화 파일 위치, 언어 헤더, 키 문법, 인코딩, 중복 정의를 순서대로 확인하는 방법입니다.">
+  <meta property="og:title" content="호이4 현지화 키가 그대로 보일 때 — Paradox Doctor">
+  <meta property="og:description" content="Hearts of Iron IV 현지화 파일이 텍스트 대신 키를 보여 줄 때 고치는 방법입니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://reridy.github.io/paradox-doctor/ko/errors/hoi4-localization-raw-key.html">
+  <link rel="canonical" href="https://reridy.github.io/paradox-doctor/ko/errors/hoi4-localization-raw-key.html">
+  <link rel="alternate" hreflang="en" href="https://reridy.github.io/paradox-doctor/errors/hoi4-localization-raw-key.html">
+  <link rel="alternate" hreflang="ko" href="https://reridy.github.io/paradox-doctor/ko/errors/hoi4-localization-raw-key.html">
+  <link rel="alternate" hreflang="x-default" href="https://reridy.github.io/paradox-doctor/errors/hoi4-localization-raw-key.html">
+  <title>호이4 현지화 키가 그대로 보일 때 — Paradox Doctor</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../../style.css">
+  <script src="../../language.js"></script>
+  <script src="../../analytics.js" defer></script>
+</head>
+<body data-game="hoi4">
+<header class="site-header"><a class="brand" href="../?game=hoi4"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=hoi4#workspace">진단</a><a href="../../guides.html">가이드</a><a href="../../privacy.html">개인정보</a><a data-language-choice="en" href="../../errors/hoi4-localization-raw-key.html">English</a></nav></header>
+<main class="page">
+  <p class="eyebrow">HOI4 현지화 가이드</p>
+  <h1>호이4 현지화 키가 그대로 보일 때</h1>
+  <p>게임 화면에 읽을 수 있는 글 대신 <code>MY_FOCUS_NAME</code> 같은 식별자가 보인다면, 스크립트 오브젝트는 있지만 그 현지화 항목이 없거나, 형식이 깨졌거나, 다른 파일에 덮어써졌거나, 아예 로드되지 않았을 가능성이 큽니다.</p>
+
+  <div class="page-card"><h2>빠른 답</h2><p>현지화 파일이 게임이 읽는 localisation 폴더 안에 있는지, 언어 헤더가 맞는지, <code>key:0 "Text"</code> 문법이 맞는지, 설정에 맞는 인코딩으로 저장됐는지 확인하세요. 그다음 같은 키가 다른 파일에 중복 정의돼 있는지 검색합니다.</p></div>
+
+  <div class="page-card"><h2>이 순서로 확인하세요</h2><ol><li><strong>키가 정확히 같은지:</strong> 스크립트에서 부르는 키와 현지화 키가 글자 하나까지 같아야 합니다.</li><li><strong>언어 헤더:</strong> 첫 유효 줄에 <code>l_english:</code>처럼 언어가 선언돼 있어야 합니다.</li><li><strong>항목 문법:</strong> 콜론, 선택 항목인 버전 숫자, 따옴표로 감싼 텍스트를 확인합니다.</li><li><strong>파일 위치:</strong> 게임이 읽는 현지화 폴더 구조 안에 파일이 있는지 확인합니다.</li><li><strong>인코딩:</strong> 문법이 맞아 보이는데도 안 되면 에디터에서 파일 인코딩을 확인합니다.</li><li><strong>중복:</strong> 다른 파일이 같은 키를 정의하면 결과가 로드 순서에 따라 달라집니다.</li></ol></div>
+
+  <div class="page-card"><h2>키가 보이는 문제와 오브젝트가 없는 문제는 다릅니다</h2><p>현지화 키가 그대로 보인다고 해서 focus, event, idea, decision 자체가 로드에 실패했다는 뜻은 아닙니다. 오브젝트 문제와 텍스트 문제를 나눠서 보세요. 먼저 오브젝트가 있는지 확인하고, 그다음 현지화를 확인합니다.</p></div>
+
+  <div class="page-card"><h2>Paradox Doctor가 확인하는 것</h2><ul><li>현지화 언어 헤더 형태</li><li>흔한 현지화 항목 문법</li><li>한 파일 안과 선택한 여러 파일 사이의 중복 키</li><li>파일 앞부분의 BOM 정보</li><li>선택한 focus의 현지화와 참조 관계 휴리스틱</li></ul><div class="guide-cta"><a class="primary-btn" href="../?game=hoi4#workspace">현지화 파일 검사</a><a class="secondary-btn" href="../../errors/duplicate-localization.html">중복 현지화 가이드</a></div></div>
+
+  <div class="page-card"><h2>관련 가이드</h2><p><a href="hoi4-focus-tree-not-showing.html">포커스 트리가 보이지 않을 때</a> · <a href="../../errors/duplicate-localization.html">중복 현지화</a> · <a href="hoi4-error-log-guide.html">error.log 읽는 법</a></p></div>
+</main>
+<footer><div><strong>Paradox Doctor</strong><span>비공식 커뮤니티 도구이며 Paradox Interactive와 제휴 관계가 없습니다.</span></div><nav><a href="../../guides.html">Guides</a><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a></nav></footer>
+</body>
+</html>

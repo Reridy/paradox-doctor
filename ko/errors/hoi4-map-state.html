@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="호이4 state 모딩 오류 체크리스트입니다. 두 state에 들어간 province, 겹치거나 빠진 state ID, strategic region, state 현지화, 잘못된 province의 건물, history/states 수정 뒤 크래시를 확인합니다.">
+  <meta property="og:title" content="호이4 state·province 오류 모딩 체크리스트 — Paradox Doctor">
+  <meta property="og:description" content="호이4 state와 province 오류를 찾는 모딩 체크리스트입니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://reridy.github.io/paradox-doctor/ko/errors/hoi4-map-state.html">
+  <link rel="canonical" href="https://reridy.github.io/paradox-doctor/ko/errors/hoi4-map-state.html">
+  <link rel="alternate" hreflang="en" href="https://reridy.github.io/paradox-doctor/errors/hoi4-map-state.html">
+  <link rel="alternate" hreflang="ko" href="https://reridy.github.io/paradox-doctor/ko/errors/hoi4-map-state.html">
+  <link rel="alternate" hreflang="x-default" href="https://reridy.github.io/paradox-doctor/errors/hoi4-map-state.html">
+  <title>호이4 state·province 오류 모딩 체크리스트 — Paradox Doctor</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../../style.css">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "호이4 state·province 오류 모딩 체크리스트", "url": "https://reridy.github.io/paradox-doctor/ko/errors/hoi4-map-state.html", "dateModified": "2026-12-15", "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "새 state를 추가한 뒤 호이4가 튕기는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "대부분 province가 예전 state에도 그대로 남아 있거나, 새 ID가 다른 state와 겹치거나 번호를 건너뛰었거나, strategic region이 예전 배치를 그대로 갖고 있기 때문입니다."}}, {"@type": "Question", "name": "새 state가 지도에 STATE_999로 보이는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "STATE_999 현지화 키가 없거나 그 키가 든 파일이 로드되지 않았기 때문입니다."}}, {"@type": "Question", "name": "Paradox Doctor로 지도 전체를 검사할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "선택한 파일만 검사합니다. 일부 폴더만 검사해 깨끗하게 나왔다고 해서 지도 전체가 정상이라는 뜻은 아닙니다."}}]}]</script>
+  <script src="../../language.js"></script>
+  <script src="../../analytics.js" defer></script>
+</head>
+<body data-game="hoi4">
+<header class="site-header"><a class="brand" href="../?game=hoi4"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=hoi4#workspace">진단</a><a href="../../guides.html">가이드</a><a href="../../privacy.html">개인정보</a><a data-language-choice="en" href="../../errors/hoi4-map-state.html">English</a></nav></header>
+<main class="page">
+  <p class="eyebrow">HOI4 지도 가이드</p>
+  <h1>호이4 state·province 오류 모딩 체크리스트</h1>
+  <p><code>history/states/</code>의 state 파일은 province, 소유국, 건물, 인력, 현지화를 하나로 묶고, <code>map/strategicregions/</code>의 strategic region과도 맞아야 합니다. 한 파일에서는 작아 보이는 실수가 로그에 분명한 줄 없이 캠페인 시작 때 크래시로 나타나는 경우가 많습니다.</p>
+  <p class="muted">2026년 12월 기준.</p>
+  <div class="page-card"><h2>빠른 답</h2><p>모든 육지 province가 정확히 하나의 state와 하나의 strategic region에 속하는지, state ID가 겹치거나 비지 않는지, 새 state마다 <code>STATE_&lt;id&gt;</code> 현지화 키가 있는지 확인하세요. 이 세 가지로 state 관련 크래시 대부분을 찾을 수 있습니다.</p><div class="guide-cta"><a class="primary-btn" href="../?game=hoi4#workspace">state와 strategic region 검사</a></div></div>
+<div class="page-card"><h2>state 파일 구성</h2><pre><code>state = {
+    id = 999
+    name = "STATE_999"
+    manpower = 250000
+    state_category = town
+    provinces = { 1234 5678 }
+    history = {
+        owner = GER
+        add_core_of = GER
+        buildings = {
+            infrastructure = 2
+            1234 = { naval_base = 1 }
+        }
+    }
+}</code></pre><p><code>naval_base</code> 같은 province 건물은 이 state의 <code>provinces</code> 목록 안에 있는 province ID를 가리켜야 합니다. <code>state_category</code>는 <code>common/state_category/</code>에 있어야 하고, owner 태그는 실제로 있는 국가여야 합니다.</p></div>
+<div class="page-card"><h2>체크리스트</h2><ol><li><strong>province 하나에 state 하나.</strong> state를 나눌 때는 옮긴 province를 예전 state에서 빼세요. 두 state에 같은 province가 들어 있는 것은 대표적인 크래시 원인입니다.</li><li><strong>state가 없는 육지 province가 없어야 합니다.</strong> 지도의 모든 육지 province에는 state가 필요합니다.</li><li><strong>겹치지 않고 비지 않는 ID.</strong> 두 파일이 같은 <code>id</code>를 쓰거나, 새 state를 추가하며 번호를 건너뛰면 캠페인 시작 때 크래시가 난다는 보고가 많습니다. 아직 쓰지 않은 다음 번호를 쓰세요.</li><li><strong>province 하나에 strategic region 하나.</strong> 옮긴 province는 <code>map/strategicregions/</code>에서도 옮겨야 합니다.</li><li><strong>현지화.</strong> <code>STATE_999:0 "이름"</code>을 추가하세요. 없으면 지도에 키가 그대로 보입니다.</li><li><strong>province 건물과 victory point</strong>는 같은 state 안의 province를 가리켜야 합니다.</li><li><strong>해안 확인.</strong> 해군 기지는 해안 province에만 둘 수 있습니다.</li></ol></div>
+<div class="page-card"><h2>state 수정 뒤 생긴 크래시 좁히기</h2><p>state를 바꾼 뒤에만 크래시가 난다면 마지막으로 정상 동작한 버전으로 돌아가 state를 하나씩 다시 적용하세요. Paradox Doctor의 <a href="../../regression.html">Regression Doctor</a>는 정상 폴더와 깨진 폴더를 비교해 바뀐 지도·state 파일을 먼저 보여 줍니다. 기본 검사는 겹치는 state ID, 선택한 여러 state에 들어간 province, 선택한 strategic region 파일 사이에 겹친 province를 알려 줍니다.</p></div>
+<div class="page-card"><h2>게임 내 지도 편집기(Nudge)를 썼다면</h2><p>Nudge는 만든 파일을 사용자 폴더에 씁니다. 남기려던 파일을 모드로 복사했는지, 사용자 폴더에 남은 예전 생성 파일이 아직 로드되고 있지 않은지 확인하세요.</p></div>
+  <div class="page-card"><h2>자주 묻는 질문</h2><h3>새 state를 추가한 뒤 호이4가 튕기는 이유는 무엇인가요?</h3><p>대부분 province가 예전 state에도 그대로 남아 있거나, 새 ID가 다른 state와 겹치거나 번호를 건너뛰었거나, strategic region이 예전 배치를 그대로 갖고 있기 때문입니다.</p><h3>새 state가 지도에 STATE_999로 보이는 이유는 무엇인가요?</h3><p>STATE_999 현지화 키가 없거나 그 키가 든 파일이 로드되지 않았기 때문입니다.</p><h3>Paradox Doctor로 지도 전체를 검사할 수 있나요?</h3><p>선택한 파일만 검사합니다. 일부 폴더만 검사해 깨끗하게 나왔다고 해서 지도 전체가 정상이라는 뜻은 아닙니다.</p></div>
+  <div class="page-card"><h2>관련 가이드</h2><p><a href="hoi4-mod-crash-after-adding-state.html">state 추가 뒤 크래시</a> · <a href="hoi4-crash-same-date.html">같은 날짜에서 계속 크래시</a> · <a href="hoi4-error-log-guide.html">error.log 읽는 법</a></p></div>
+</main>
+<footer><div><strong>Paradox Doctor</strong><span>비공식 커뮤니티 도구이며 Paradox Interactive와 제휴 관계가 없습니다.</span></div><nav><a href="../../guides.html">Guides</a><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a></nav></footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="호이4 업데이트 뒤 모드가 망가졌을 때 descriptor 경고와 실제 호환성 문제를 나누고, 정상 버전과 비교해 원인을 좁히는 방법입니다.">
+  <meta property="og:title" content="호이4 업데이트 후 모드가 망가졌을 때 — Paradox Doctor">
+  <meta property="og:description" content="게임 업데이트 뒤 깨진 Hearts of Iron IV 모드를 옮기는 순서입니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://reridy.github.io/paradox-doctor/ko/errors/hoi4-mod-broken-after-update.html">
+  <link rel="canonical" href="https://reridy.github.io/paradox-doctor/ko/errors/hoi4-mod-broken-after-update.html">
+  <link rel="alternate" hreflang="en" href="https://reridy.github.io/paradox-doctor/errors/hoi4-mod-broken-after-update.html">
+  <link rel="alternate" hreflang="ko" href="https://reridy.github.io/paradox-doctor/ko/errors/hoi4-mod-broken-after-update.html">
+  <link rel="alternate" hreflang="x-default" href="https://reridy.github.io/paradox-doctor/errors/hoi4-mod-broken-after-update.html">
+  <title>호이4 업데이트 후 모드가 망가졌을 때 — Paradox Doctor</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../../style.css">
+  <script src="../../language.js"></script>
+  <script src="../../analytics.js" defer></script>
+</head>
+<body data-game="hoi4">
+<header class="site-header"><a class="brand" href="../?game=hoi4"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=hoi4#workspace">진단</a><a href="../../guides.html">가이드</a><a href="../../privacy.html">개인정보</a><a data-language-choice="en" href="../../errors/hoi4-mod-broken-after-update.html">English</a></nav></header>
+<main class="page">
+  <p class="eyebrow">HOI4 업데이트 가이드</p>
+  <h1>호이4 업데이트 후 모드가 망가졌을 때</h1>
+  <p>예전 Hearts of Iron IV 버전에서 잘 돌던 모드가 업데이트 뒤 망가졌다면 처음부터 전부 다시 쓰지 마세요. 먼저 단순한 descriptor 경고와, 스크립트·데이터 구조·지도 파일·의존 모드에서 생긴 실제 호환성 문제를 나눠야 합니다.</p>
+
+  <div class="page-card"><h2>빠른 답</h2><p>지원 버전 표기를 고치고, 새 게임 버전에서 문제를 재현한 뒤, 마지막으로 정상 동작한 프로젝트와 지금 프로젝트를 비교하세요. 모든 경고를 치명적으로 보지 말고, 이번 업데이트가 건드린 파일이나 시스템과 연결된 오류부터 처리합니다.</p></div>
+
+  <div class="page-card"><h2>흔한 문제 유형</h2><ul><li><strong>descriptor 불일치:</strong> <code>supported_version</code>이 오래됐습니다. 고치기 쉽지만 진짜 원인이 아닐 수 있습니다.</li><li><strong>스크립트 동작 변경:</strong> effect, trigger, scope, 오브젝트 필드가 예전처럼 동작하지 않을 수 있습니다.</li><li><strong>바닐라 ID나 경로 변경:</strong> 모드가 옮겨졌거나 바뀌었거나 삭제된 콘텐츠를 가리킬 수 있습니다.</li><li><strong>지도·state 호환성:</strong> 지도 관련 콘텐츠는 바닐라 state, province, strategic region 변경에 민감합니다.</li><li><strong>의존 모드 지연:</strong> 필요한 모드가 아직 새 게임 버전을 지원하지 않을 수 있습니다.</li></ul></div>
+
+  <div class="page-card"><h2>옮기는 순서</h2><ol><li>마지막으로 정상 동작한 프로젝트 사본을 보관합니다.</li><li>내 모드와 꼭 필요한 의존 모드만 켜고 테스트합니다.</li><li>문제 하나를 재현하고 새 <code>error.log</code>를 확보합니다.</li><li><code>supported_version</code>을 확인하고, 증상이 남아 있으면 다음 단계로 넘어갑니다.</li><li>로그에서 내가 바꾼 파일 경로와 오브젝트 ID를 검색합니다.</li><li>정상 폴더와 깨진 폴더를 비교해 내 쪽에서 무엇이 바뀌었는지 봅니다.</li><li>바닐라나 의존 모드를 참조하는 부분은, ID가 없다고 판단하기 전에 가능하면 로컬 참조 폴더를 불러와 확인합니다.</li></ol></div>
+
+  <div class="page-card"><h2>경고 정리와 버전 이전을 헷갈리지 마세요</h2><p>오래된 모드에는 잘 돌던 시절부터 있던 경고가 쌓여 있을 수 있습니다. 재현되는 막힘부터 고치세요. 경고는 업데이트 뒤 실제로 망가진 시스템과 연결될 때 훨씬 쓸모가 있습니다.</p></div>
+
+  <div class="page-card"><h2>Paradox Doctor가 돕는 부분</h2><ul><li>현재 게임 버전을 넣으면 descriptor 버전 정보를 확인합니다</li><li>반복되는 로그 메시지를 묶고 위치를 뽑아 줍니다</li><li>지원하는 시스템에서 겹치는 ID와 구조 문제를 표시합니다</li><li>정상 프로젝트와 깨진 버전을 비교합니다</li><li>원하면 로컬 바닐라·의존 모드 참조 폴더를 함께 씁니다</li></ul><div class="guide-cta"><a class="primary-btn" href="../?game=hoi4#workspace">업데이트 문제 진단</a><a class="secondary-btn" href="../../regression.html">프로젝트 버전 비교</a></div></div>
+
+  <div class="page-card"><h2>관련 가이드</h2><p><a href="hoi4-error-log-guide.html">error.log 읽는 법</a> · <a href="hoi4-mod-crash-after-adding-state.html">state 추가 뒤 크래시</a> · <a href="../../errors/unknown-effect.html">Unknown effect / trigger / scope</a></p></div>
+</main>
+<footer><div><strong>Paradox Doctor</strong><span>비공식 커뮤니티 도구이며 Paradox Interactive와 제휴 관계가 없습니다.</span></div><nav><a href="../../guides.html">Guides</a><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a></nav></footer>
+</body>
+</html>

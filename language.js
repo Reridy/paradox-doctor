@@ -21,13 +21,19 @@ function pdSetLanguagePreference(language) {
     ['/paradox-doctor/errors/hoi4-error-log-guide.html', '/paradox-doctor/ko/errors/hoi4-error-log-guide.html'],
     ['/paradox-doctor/errors/hoi4-focus-tree-not-showing.html', '/paradox-doctor/ko/errors/hoi4-focus-tree-not-showing.html'],
     ['/paradox-doctor/errors/hoi4-crash-same-date.html', '/paradox-doctor/ko/errors/hoi4-crash-same-date.html'],
-    ['/paradox-doctor/errors/hoi4-mod-crash-after-adding-state.html', '/paradox-doctor/ko/errors/hoi4-mod-crash-after-adding-state.html']
+    ['/paradox-doctor/errors/hoi4-mod-crash-after-adding-state.html', '/paradox-doctor/ko/errors/hoi4-mod-crash-after-adding-state.html'],
+    ['/paradox-doctor/errors/hoi4-localization-raw-key.html', '/paradox-doctor/ko/errors/hoi4-localization-raw-key.html'],
+    ['/paradox-doctor/errors/hoi4-map-state.html', '/paradox-doctor/ko/errors/hoi4-map-state.html'],
+    ['/paradox-doctor/errors/hoi4-mod-broken-after-update.html', '/paradox-doctor/ko/errors/hoi4-mod-broken-after-update.html']
   ]);
   const localizedKoreanGuides = new Set([
     'errors/hoi4-error-log-guide.html',
     'errors/hoi4-focus-tree-not-showing.html',
     'errors/hoi4-crash-same-date.html',
-    'errors/hoi4-mod-crash-after-adding-state.html'
+    'errors/hoi4-mod-crash-after-adding-state.html',
+    'errors/hoi4-localization-raw-key.html',
+    'errors/hoi4-map-state.html',
+    'errors/hoi4-mod-broken-after-update.html'
   ]);
 
   const saved = pdGetLanguagePreference();
