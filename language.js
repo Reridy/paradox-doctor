@@ -24,7 +24,10 @@ function pdSetLanguagePreference(language) {
     ['/paradox-doctor/errors/hoi4-mod-crash-after-adding-state.html', '/paradox-doctor/ko/errors/hoi4-mod-crash-after-adding-state.html'],
     ['/paradox-doctor/errors/hoi4-localization-raw-key.html', '/paradox-doctor/ko/errors/hoi4-localization-raw-key.html'],
     ['/paradox-doctor/errors/hoi4-map-state.html', '/paradox-doctor/ko/errors/hoi4-map-state.html'],
-    ['/paradox-doctor/errors/hoi4-mod-broken-after-update.html', '/paradox-doctor/ko/errors/hoi4-mod-broken-after-update.html']
+    ['/paradox-doctor/errors/hoi4-mod-broken-after-update.html', '/paradox-doctor/ko/errors/hoi4-mod-broken-after-update.html'],
+    ['/paradox-doctor/errors/duplicate-localization.html', '/paradox-doctor/ko/errors/duplicate-localization.html'],
+    ['/paradox-doctor/errors/unexpected-token.html', '/paradox-doctor/ko/errors/unexpected-token.html'],
+    ['/paradox-doctor/errors/unknown-effect.html', '/paradox-doctor/ko/errors/unknown-effect.html']
   ]);
   const localizedKoreanGuides = new Set([
     'errors/hoi4-error-log-guide.html',
@@ -33,7 +36,10 @@ function pdSetLanguagePreference(language) {
     'errors/hoi4-mod-crash-after-adding-state.html',
     'errors/hoi4-localization-raw-key.html',
     'errors/hoi4-map-state.html',
-    'errors/hoi4-mod-broken-after-update.html'
+    'errors/hoi4-mod-broken-after-update.html',
+    'errors/duplicate-localization.html',
+    'errors/unexpected-token.html',
+    'errors/unknown-effect.html'
   ]);
 
   const saved = pdGetLanguagePreference();

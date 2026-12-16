@@ -8,6 +8,9 @@
   <meta property="og:description" content="Fix the Hearts of Iron IV &quot;Unexpected token&quot; error.log message: missing or extra braces, missing =, stray quotes, wrong comment characters and how one parser error causes hundreds of later errors.">
   <meta property="og:type" content="article">
   <link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/unexpected-token.html">
+  <link rel="alternate" hreflang="en" href="https://reridy.github.io/paradox-doctor/errors/unexpected-token.html">
+  <link rel="alternate" hreflang="ko" href="https://reridy.github.io/paradox-doctor/ko/errors/unexpected-token.html">
+  <link rel="alternate" hreflang="x-default" href="https://reridy.github.io/paradox-doctor/errors/unexpected-token.html">
   <title>HOI4 &quot;Unexpected token&quot; Error: Causes and Fixes — Paradox Doctor</title>
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "HOI4 “Unexpected token” error: what it means and how to fix it", "description": "Fix the Hearts of Iron IV \"Unexpected token\" error.log message: missing or extra braces, missing =, stray quotes, wrong comment characters and how one parser error causes hundreds of later errors.", "url": "https://reridy.github.io/paradox-doctor/errors/unexpected-token.html", "dateModified": "2026-12-11", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the line number point to the wrong place?", "acceptedAnswer": {"@type": "Answer", "text": "The parser reports where it could no longer make sense of the structure. A missing brace is usually above that line, at the end of the previous block."}}, {"@type": "Question", "name": "Can one unexpected token cause hundreds of errors?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Once the block structure is wrong, valid keys are read in the wrong context and each one can produce its own error. Fix the first parser error before anything else."}}, {"@type": "Question", "name": "Does an unexpected token always crash the game?", "acceptedAnswer": {"@type": "Answer", "text": "No. Often the game loads but the broken object (a focus, event or idea) silently disappears or behaves strangely. The log is the only signal."}}]}]</script>
@@ -15,7 +18,7 @@
   <script src="../analytics.js" defer></script>
 </head>
 <body data-game="hoi4">
-<header class="site-header"><a class="brand" href="../?game=hoi4"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=hoi4#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></header>
+<header class="site-header"><a class="brand" href="../?game=hoi4"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=hoi4#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a><a data-language-choice="ko" href="../ko/errors/unexpected-token.html">한국어</a></nav></header>
 <main class="page">
   <p class="eyebrow">HOI4 parser guide</p>
   <h1>HOI4 “Unexpected token” error: what it means and how to fix it</h1>
