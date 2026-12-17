@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="호이4와 빅토리아 3에서 같은 현지화 키가 두 번 정의되면 왜 엉뚱한 글이 보이는지, 로드 순서와 replace 폴더가 어떤 글을 고르는지, 중복을 모두 찾는 방법을 설명합니다.">
+  <meta property="og:title" content="호이4·빅토리아 3 중복 현지화 키 찾고 고치기 — Paradox Doctor">
+  <meta property="og:description" content="호이4와 빅토리아 3에서 같은 현지화 키가 두 번 정의되면 왜 엉뚱한 글이 보이는지, 로드 순서와 replace 폴더가 어떤 글을 고르는지, 중복을 모두 찾는 방법을 설명합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://reridy.github.io/paradox-doctor/ko/errors/duplicate-localization.html">
+  <link rel="canonical" href="https://reridy.github.io/paradox-doctor/ko/errors/duplicate-localization.html">
+  <link rel="alternate" hreflang="en" href="https://reridy.github.io/paradox-doctor/errors/duplicate-localization.html">
+  <link rel="alternate" hreflang="ko" href="https://reridy.github.io/paradox-doctor/ko/errors/duplicate-localization.html">
+  <link rel="alternate" hreflang="x-default" href="https://reridy.github.io/paradox-doctor/errors/duplicate-localization.html">
+  <title>호이4·빅토리아 3 중복 현지화 키 찾고 고치기 — Paradox Doctor</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../../style.css">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "호이4·빅토리아 3 중복 현지화 키", "description": "호이4와 빅토리아 3에서 같은 현지화 키가 두 번 정의되면 왜 엉뚱한 글이 보이는지, 로드 순서와 replace 폴더가 어떤 글을 고르는지, 중복을 모두 찾는 방법을 설명합니다.", "url": "https://reridy.github.io/paradox-doctor/ko/errors/duplicate-localization.html", "dateModified": "2026-12-16", "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "중복 현지화 키 때문에 게임이 튕기나요?", "acceptedAnswer": {"@type": "Answer", "text": "보통은 아닙니다. 흔한 증상은 고친 글이 끝내 안 보이거나, 다른 모드의 글이 대신 보이는 것입니다."}}, {"@type": "Question", "name": "바닐라 현지화 파일을 내 모드에 복사해도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "안 됩니다. 필요한 키만 새 파일로 옮기거나, 덮어쓸 글은 replace 폴더에 넣으세요. 통째로 복사하면 모든 키가 중복됩니다."}}, {"@type": "Question", "name": "호이4의 localisation 철자가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 호이4는 localisation이라는 폴더 이름을 쓰고, 빅토리아 3는 localization을 씁니다."}}]}]</script>
+  <script src="../../language.js"></script>
+  <script src="../../analytics.js" defer></script>
+</head>
+<body data-game="hoi4">
+<header class="site-header"><a class="brand" href="../?game=hoi4"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=hoi4#workspace">진단</a><a href="../../guides.html">가이드</a><a href="../../privacy.html">개인정보</a><a data-language-choice="en" href="../../errors/duplicate-localization.html">English</a></nav></header>
+<main class="page">
+  <p class="eyebrow">현지화 가이드</p>
+  <h1>호이4·빅토리아 3 중복 현지화 키</h1>
+  <p>중복 현지화 키란 <code>GER_rearm</code>이나 <code>je_my_journal</code> 같은 같은 키가 두 곳 이상에 정의된 상태입니다. 게임은 그중 하나의 글만 보여 줍니다. 어느 쪽이 보일지는 로드 순서에 달려 있어서, 내 화면에서는 고친 글이 보여도 모드 구성이 다른 플레이어에게는 안 보이거나 아예 안 보일 수 있습니다.</p>
+  <p class="muted">2026년 12월 기준.</p>
+  <div class="page-card"><h2>빠른 답</h2><p>내 모드, 바닐라, 의존 모드의 현지화 파일 전체에서 그 키를 검색하세요. 내 모드에는 정의를 딱 하나만 남깁니다. 바닐라나 의존 모드의 글을 일부러 바꾸려는 것이라면, 일반 파일에서 키를 다시 정의하지 말고 <code>replace</code> 하위 폴더에 넣으세요.</p><div class="guide-cta"><a class="primary-btn" href="../?game=hoi4#workspace">현지화 파일 중복 검사</a></div></div>
+<div class="page-card"><h2>중복이 생기는 경우</h2><ul><li><strong>바닐라 파일을 통째로 복사했을 때.</strong> 그 파일의 모든 키가 두 번 존재하게 됩니다. 바꿀 키만 내 파일로 옮기세요.</li><li><strong>내 파일 두 개에 같은 키가 있을 때.</strong> 파일을 나누거나 합친 뒤에 자주 생깁니다.</li><li><strong>모드 두 개가</strong> 같은 키를 정의할 때. 예를 들어 토탈 컨버전 모드와 그 서브모드입니다.</li><li><strong>이름을 바꾼 뒤 옛 파일과 새 파일이 함께 남아 있을 때.</strong></li></ul></div>
+<div class="page-card"><h2>게임이 어느 글을 고르는지</h2><p>일반 파일에서는 어느 쪽이 이길지 예측할 수 없다고 보는 것이 안전합니다. 파일 이름과 모드 로드 순서에 따라 달라지기 때문입니다. 빅토리아 3(그리고 CK3 같은 다른 Jomini 게임)에서는 커뮤니티 검사 도구 <em>tiger</em>의 문서에 따르면, 일반 파일은 먼저 로드된 정의가 남고 나중 중복이 보고됩니다. <code>replace</code> 폴더 안의 파일은 다릅니다. 기존 키를 덮어쓰려고 만든 폴더라 이쪽이 이깁니다.</p><p>폴더 이름도 게임마다 다릅니다. 호이4는 <code>localisation/</code>(영국식 철자), 빅토리아 3는 <code>localization/</code>을 씁니다. 두 게임 모두 현지화 폴더 안의 <code>replace</code> 폴더가 글을 덮어쓰는 정식 방법입니다.</p></div>
+<div class="page-card"><h2>중복을 모두 찾는 방법</h2><ol><li>에디터의 "파일에서 찾기"로 모드 전체에서 키를 검색합니다. 더 긴 키가 같이 잡히지 않도록 콜론까지 넣어 <code>KEY:</code>로 검색하세요.</li><li>바닐라 현지화 폴더와 의존 모드에서도 같은 검색을 합니다.</li><li>남길 정의 하나를 정하고 나머지는 지우거나, 일부러 덮어쓰는 것이라면 <code>replace</code>로 옮깁니다.</li><li>게임을 다시 켜서 글을 확인합니다.</li></ol><p>Paradox Doctor는 한 파일 안과 선택한 모든 파일 사이의 중복 키를 보여 줍니다. <a href="../../compatibility.html">Compatibility Doctor</a>는 두 모드를 통째로 비교해 양쪽이 모두 정의한 키를 보여 줍니다.</p></div>
+<div class="page-card"><h2>함께 생기는 파일 형식 문제</h2><p>중복은 다른 현지화 실수와 같이 발견되는 경우가 많습니다. 파일이 BOM이 있는 UTF-8로 저장되지 않았거나, 첫 줄에 <code>l_english:</code> 헤더가 없거나, 파일 이름이 <code>_l_english.yml</code>로 끝나지 않는 경우입니다. 한 파일의 글이 전부 안 보인다면 이것부터 확인하세요. <a href="hoi4-localization-raw-key.html">호이4 현지화 키가 그대로 보일 때</a> 또는 <a href="../../errors/vic3-localization.html">빅토리아 3 현지화 가이드</a>를 참고하세요.</p></div>
+  <div class="page-card"><h2>관련 가이드</h2><p><a href="hoi4-localization-raw-key.html">호이4 현지화 키가 그대로 보일 때</a> · <a href="../../errors/vic3-localization.html">빅토리아 3 현지화가 안 보일 때</a> · <a href="../../compatibility.html">두 모드 비교</a></p></div>
+  <div class="page-card"><h2>자주 묻는 질문</h2><h3>중복 현지화 키 때문에 게임이 튕기나요?</h3><p>보통은 아닙니다. 흔한 증상은 고친 글이 끝내 안 보이거나, 다른 모드의 글이 대신 보이는 것입니다.</p><h3>바닐라 현지화 파일을 내 모드에 복사해도 되나요?</h3><p>안 됩니다. 필요한 키만 새 파일로 옮기거나, 덮어쓸 글은 replace 폴더에 넣으세요. 통째로 복사하면 모든 키가 중복됩니다.</p><h3>호이4의 localisation 철자가 다른가요?</h3><p>네. 호이4는 localisation이라는 폴더 이름을 쓰고, 빅토리아 3는 localization을 씁니다.</p></div>
+</main>
+<footer><div><strong>Paradox Doctor</strong><span>비공식 커뮤니티 도구이며 Paradox Interactive와 제휴 관계가 없습니다.</span></div><nav><a href="../../guides.html">Guides</a><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a></nav></footer>
+</body>
+</html>

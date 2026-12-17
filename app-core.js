@@ -21,9 +21,9 @@ const profiles = {
     ),
     logPath: 'Documents/Paradox Interactive/Hearts of Iron IV/logs/error.log',
     guides: [
-      [pdText('Parser','파서'), pdText('Unexpected token','Unexpected token'), pdText('Trace parser cascades back to the first broken block.','연쇄 파서 오류를 최초로 깨진 블록까지 추적합니다.'), `${GUIDE_BASE}unexpected-token.html`],
-      [pdText('Localization','현지화'), pdText('Duplicate localization','중복 현지화'), pdText('Find duplicate keys across selected localization files.','선택한 현지화 파일에서 중복 키를 찾습니다.'), `${GUIDE_BASE}duplicate-localization.html`],
-      [pdText('Scripting','스크립팅'), pdText('Unknown effect / scope','Unknown effect / scope'), pdText('Separate spelling, context and scope problems.','오타, 사용 맥락, scope 문제를 구분합니다.'), `${GUIDE_BASE}unknown-effect.html`],
+      [pdText('Parser','파서'), pdText('Unexpected token','Unexpected token'), pdText('Trace parser cascades back to the first broken block.','연쇄 파서 오류를 최초로 깨진 블록까지 추적합니다.'), `${LOCAL_GUIDE_BASE}unexpected-token.html`],
+      [pdText('Localization','현지화'), pdText('Duplicate localization','중복 현지화'), pdText('Find duplicate keys across selected localization files.','선택한 현지화 파일에서 중복 키를 찾습니다.'), `${LOCAL_GUIDE_BASE}duplicate-localization.html`],
+      [pdText('Scripting','스크립팅'), pdText('Unknown effect / scope','Unknown effect / scope'), pdText('Separate spelling, context and scope problems.','오타, 사용 맥락, scope 문제를 구분합니다.'), `${LOCAL_GUIDE_BASE}unknown-effect.html`],
       [pdText('Map','지도'), pdText('State & province failures','State 및 province 오류'), pdText('Review state IDs, province membership and strategic regions.','state ID, province 소속, strategic region을 함께 확인합니다.'), `${LOCAL_GUIDE_BASE}hoi4-map-state.html`]
     ]
   },

@@ -8,6 +8,9 @@
   <meta property="og:description" content="Why Hearts of Iron IV logs &quot;Unknown effect&quot; or &quot;Unknown trigger&quot;: typos, effects used inside trigger blocks, wrong scope, and commands renamed by game updates. Step-by-step fixes with examples.">
   <meta property="og:type" content="article">
   <link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/unknown-effect.html">
+  <link rel="alternate" hreflang="en" href="https://reridy.github.io/paradox-doctor/errors/unknown-effect.html">
+  <link rel="alternate" hreflang="ko" href="https://reridy.github.io/paradox-doctor/ko/errors/unknown-effect.html">
+  <link rel="alternate" hreflang="x-default" href="https://reridy.github.io/paradox-doctor/errors/unknown-effect.html">
   <title>HOI4 &quot;Unknown effect&quot; or &quot;Unknown trigger&quot; Error — Paradox Doctor</title>
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "HOI4 unknown effect, unknown trigger and wrong-scope errors", "description": "Why Hearts of Iron IV logs \"Unknown effect\" or \"Unknown trigger\": typos, effects used inside trigger blocks, wrong scope, and commands renamed by game updates. Step-by-step fixes with examples.", "url": "https://reridy.github.io/paradox-doctor/errors/unknown-effect.html", "dateModified": "2026-12-11", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between an effect and a trigger?", "acceptedAnswer": {"@type": "Answer", "text": "A trigger checks a condition and returns true or false. An effect changes the game state. Trigger blocks such as available, allowed and limit cannot contain effects."}}, {"@type": "Question", "name": "Why does my effect do nothing even though the log is clean?", "acceptedAnswer": {"@type": "Answer", "text": "The command may be valid but running in the wrong scope, or the surrounding limit is never true. Add a temporary log or custom_effect_tooltip to confirm the block runs."}}, {"@type": "Question", "name": "My mod broke after an update and logs many unknown effects. Where do I start?", "acceptedAnswer": {"@type": "Answer", "text": "Group the messages by key. Fix each distinct key once across the whole mod, starting with the ones that appear most often."}}]}]</script>
@@ -15,7 +18,7 @@
   <script src="../analytics.js" defer></script>
 </head>
 <body data-game="hoi4">
-<header class="site-header"><a class="brand" href="../?game=hoi4"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=hoi4#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></header>
+<header class="site-header"><a class="brand" href="../?game=hoi4"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=hoi4#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a><a data-language-choice="ko" href="../ko/errors/unknown-effect.html">한국어</a></nav></header>
 <main class="page">
   <p class="eyebrow">HOI4 script guide</p>
   <h1>HOI4 unknown effect, unknown trigger and wrong-scope errors</h1>

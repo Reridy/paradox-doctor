@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="호이4 error.log의 Unexpected token 오류를 고치는 방법입니다. 빠지거나 남는 중괄호, 빠진 =, 닫히지 않은 따옴표, 잘못된 주석 기호, 파서 오류 하나가 뒤쪽 오류 수백 개로 번지는 이유를 설명합니다.">
+  <meta property="og:title" content="호이4 Unexpected token 오류 원인과 해결 — Paradox Doctor">
+  <meta property="og:description" content="호이4 error.log의 Unexpected token 오류를 고치는 방법입니다. 빠지거나 남는 중괄호, 빠진 =, 닫히지 않은 따옴표, 잘못된 주석 기호, 파서 오류 하나가 뒤쪽 오류 수백 개로 번지는 이유를 설명합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://reridy.github.io/paradox-doctor/ko/errors/unexpected-token.html">
+  <link rel="canonical" href="https://reridy.github.io/paradox-doctor/ko/errors/unexpected-token.html">
+  <link rel="alternate" hreflang="en" href="https://reridy.github.io/paradox-doctor/errors/unexpected-token.html">
+  <link rel="alternate" hreflang="ko" href="https://reridy.github.io/paradox-doctor/ko/errors/unexpected-token.html">
+  <link rel="alternate" hreflang="x-default" href="https://reridy.github.io/paradox-doctor/errors/unexpected-token.html">
+  <title>호이4 Unexpected token 오류 원인과 해결 — Paradox Doctor</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../../style.css">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "호이4 Unexpected token 오류의 뜻과 고치는 법", "description": "호이4 error.log의 Unexpected token 오류를 고치는 방법입니다. 빠지거나 남는 중괄호, 빠진 =, 닫히지 않은 따옴표, 잘못된 주석 기호, 파서 오류 하나가 뒤쪽 오류 수백 개로 번지는 이유를 설명합니다.", "url": "https://reridy.github.io/paradox-doctor/ko/errors/unexpected-token.html", "dateModified": "2026-12-16", "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "줄 번호가 엉뚱한 곳을 가리키는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "파서는 구조를 더 이상 이해할 수 없게 된 곳을 보고합니다. 빠진 중괄호는 보통 그 줄보다 위, 앞 블록의 끝에 있습니다."}}, {"@type": "Question", "name": "Unexpected token 하나로 오류가 수백 개 생길 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 블록 구조가 틀어지면 올바른 키도 엉뚱한 맥락에서 읽히고, 각각이 오류를 만들 수 있습니다. 다른 것보다 첫 번째 파서 오류부터 고치세요."}}, {"@type": "Question", "name": "Unexpected token이 생기면 게임이 항상 튕기나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 게임은 켜지지만 깨진 오브젝트(포커스, 이벤트, 아이디어)가 조용히 사라지거나 이상하게 동작하는 경우가 많습니다. 로그가 유일한 단서입니다."}}]}]</script>
+  <script src="../../language.js"></script>
+  <script src="../../analytics.js" defer></script>
+</head>
+<body data-game="hoi4">
+<header class="site-header"><a class="brand" href="../?game=hoi4"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=hoi4#workspace">진단</a><a href="../../guides.html">가이드</a><a href="../../privacy.html">개인정보</a><a data-language-choice="en" href="../../errors/unexpected-token.html">English</a></nav></header>
+<main class="page">
+  <p class="eyebrow">HOI4 파서 가이드</p>
+  <h1>호이4 Unexpected token 오류의 뜻과 고치는 법</h1>
+  <p><code>error.log</code>의 <code>Unexpected token</code> 줄은 Clausewitz 스크립트 파서가 파일의 그 지점에서 예상하지 못한 기호를 만났다는 뜻입니다. 메시지의 줄 번호는 파서가 <em>포기한</em> 곳이라서, 실제 실수보다 몇 줄 또는 블록 하나만큼 뒤인 경우가 많습니다.</p>
+  <p class="muted">2026년 12월 기준.</p>
+  <div class="page-card"><h2>빠른 답</h2><p>가장 먼저 나온 Unexpected token 메시지의 파일을 열고, 보고된 줄로 간 뒤 감싸고 있는 블록의 시작까지 <strong>위로</strong> 읽어 올라가세요. 대부분은 <code>}</code>가 빠졌거나 하나 더 있거나, <code>{</code> 앞의 <code>=</code>가 빠졌거나, 따옴표가 닫히지 않은 경우입니다. 그것만 고치고 한 번 다시 켠 뒤 새 로그를 읽으세요.</p><div class="guide-cta"><a class="primary-btn" href="../?game=hoi4#workspace">모드의 중괄호 짝 검사</a></div></div>
+<div class="page-card"><h2>메시지는 보통 이렇게 생겼습니다</h2><p>정확한 문구는 게임 버전마다 다르지만, 파서 오류에는 대개 쓸 만한 정보가 세 가지 있습니다. <code>Unexpected token</code>이라는 말, 파서가 걸린 토큰(주로 <code>}</code>, <code>{</code>, 또는 키워드), 그리고 <code>common/national_focus/my_tree.txt</code> 같은 파일 경로와 줄 번호입니다. 가장 쓸모 있는 것은 파일 경로입니다. 줄 번호가 조금 어긋나도 어느 파일을 열지 알려 주기 때문입니다.</p></div>
+<div class="page-card"><h2>가장 흔한 원인 6가지</h2><ol><li><strong>닫는 중괄호가 빠짐.</strong> <code>completion_reward = {</code> 같은 블록이 닫히지 않아서, 다음 <code>focus = {</code>가 보상 블록 안에 있는 것처럼 읽힙니다.</li><li><strong>닫는 중괄호가 하나 더 있음.</strong> <code>}</code> 하나가 바깥 <code>focus_tree = {</code>를 너무 일찍 닫아, 뒤의 모든 키가 "예상하지 못한" 것이 됩니다.</li><li><strong><code>=</code>가 빠짐.</strong> <code>focus = {</code> 대신 <code>focus {</code>, <code>limit {</code>처럼 쓴 경우입니다.</li><li><strong>닫히지 않았거나 모양이 다른 따옴표.</strong> <code>"</code> 하나가 빠지면 다음 따옴표까지 전부 삼켜집니다. 워드 프로세서에서 붙여 넣은 <code>“ ”</code>는 스크립트 따옴표가 아닙니다.</li><li><strong>잘못된 주석 기호.</strong> 패러독스 스크립트 주석은 <code>#</code>로 시작합니다. <code>//</code>나 <code>/* */</code>는 스크립트로 읽힙니다.</li><li><strong>블록 자리에 값이 오거나 그 반대인 경우.</strong> 예를 들어 <code>available = yes</code>를 <code>available = { yes }</code>로 쓰거나, 숫자 하나가 와야 할 자리에 블록을 붙여 넣은 경우입니다.</li></ol></div>
+<div class="page-card"><h2>예시: 중괄호 하나 때문에 오류가 여러 개</h2><pre><code>focus = {
+    id = GER_rearm
+    completion_reward = {
+        add_political_power = 100
+    # &lt;- 여기 } 가 빠짐
+}
+
+focus = {          # 파서는 아직 첫 번째 focus 안에 있음
+    id = GER_navy  # unexpected 또는 중복 키로 보고됨
+}</code></pre><p>파서는 두 번째 <code>focus</code>에 와서야 뭔가 잘못됐다는 걸 알아채기 때문에 로그는 그곳을 가리킵니다. 고칠 곳은 한 줄 위입니다. 괄호 짝 표시가 있는 에디터(VS Code, Notepad++)에서는 몇 초면 보입니다. <code>completion_reward</code>의 여는 중괄호에 커서를 두고 짝이 어디에 표시되는지 보세요.</p></div>
+<div class="page-card"><h2>믿을 만한 작업 순서</h2><ol><li>예전 <code>error.log</code>(<code>Documents/Paradox Interactive/Hearts of Iron IV/logs/</code>에 있음)를 지우거나 이름을 바꿔, 이번 실행의 오류만 읽게 합니다.</li><li>게임을 켜서 한 번 재현하고 끕니다.</li><li>내 모드 파일을 가리키는 <strong>첫 번째</strong> 파서 오류를 찾습니다. 뒤쪽 메시지는 일단 무시합니다.</li><li>그 파일을 열어 감싸는 블록의 시작부터 보고된 줄까지 중괄호 짝을 확인합니다.</li><li>구조 문제 하나를 고치고 다시 켠 뒤 새 로그로 반복합니다. 하나만 고쳐도 뒤쪽 오류 수십 개가 사라지는 경우가 많습니다.</li></ol></div>
+<div class="page-card"><h2>게임을 켜기 전에 잡아 주는 도구</h2><p>중괄호와 따옴표 문제는 규칙이 분명해서 게임을 켜지 않고도 검사할 수 있습니다. Paradox Doctor는 따옴표와 주석 안의 중괄호를 빼고 짝을 검사하고, 짝이 안 맞는 곳마다 파일과 대략의 줄을 보여 줍니다. 커뮤니티 VS Code 확장 <strong>CWTools</strong>도 입력하는 동안 호이4 스크립트 구조를 검사합니다. 편한 쪽을 쓰세요. 둘 다 게임을 끝까지 켜는 것보다 빠릅니다.</p></div>
+  <div class="page-card"><h2>관련 가이드</h2><p><a href="unknown-effect.html">Unknown effect·trigger 오류</a> · <a href="hoi4-error-log-guide.html">호이4 error.log 읽는 법</a> · <a href="hoi4-focus-tree-not-showing.html">포커스 트리가 보이지 않을 때</a></p></div>
+  <div class="page-card"><h2>자주 묻는 질문</h2><h3>줄 번호가 엉뚱한 곳을 가리키는 이유는 무엇인가요?</h3><p>파서는 구조를 더 이상 이해할 수 없게 된 곳을 보고합니다. 빠진 중괄호는 보통 그 줄보다 위, 앞 블록의 끝에 있습니다.</p><h3>Unexpected token 하나로 오류가 수백 개 생길 수 있나요?</h3><p>네. 블록 구조가 틀어지면 올바른 키도 엉뚱한 맥락에서 읽히고, 각각이 오류를 만들 수 있습니다. 다른 것보다 첫 번째 파서 오류부터 고치세요.</p><h3>Unexpected token이 생기면 게임이 항상 튕기나요?</h3><p>아닙니다. 게임은 켜지지만 깨진 오브젝트(포커스, 이벤트, 아이디어)가 조용히 사라지거나 이상하게 동작하는 경우가 많습니다. 로그가 유일한 단서입니다.</p></div>
+</main>
+<footer><div><strong>Paradox Doctor</strong><span>비공식 커뮤니티 도구이며 Paradox Interactive와 제휴 관계가 없습니다.</span></div><nav><a href="../../guides.html">Guides</a><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a></nav></footer>
+</body>
+</html>
