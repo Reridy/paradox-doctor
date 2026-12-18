@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="빅토리아 3 저널 항목(journal entry)과 이벤트가 동작하지 않을 때 고치는 방법입니다. namespace 선언, 중복 ID, ID 오타, 이벤트 scope, add_journal_entry, 필요한 현지화 키를 예시와 함께 확인합니다.">
+  <meta property="og:title" content="빅토리아 3 저널 항목·이벤트 오류 해결 — Paradox Doctor">
+  <meta property="og:description" content="빅토리아 3 저널 항목(journal entry)과 이벤트가 동작하지 않을 때 고치는 방법입니다. namespace 선언, 중복 ID, ID 오타, 이벤트 scope, add_journal_entry, 필요한 현지화 키를 예시와 함께 확인합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://reridy.github.io/paradox-doctor/ko/errors/vic3-journal-events.html">
+  <link rel="canonical" href="https://reridy.github.io/paradox-doctor/ko/errors/vic3-journal-events.html">
+  <link rel="alternate" hreflang="en" href="https://reridy.github.io/paradox-doctor/errors/vic3-journal-events.html">
+  <link rel="alternate" hreflang="ko" href="https://reridy.github.io/paradox-doctor/ko/errors/vic3-journal-events.html">
+  <link rel="alternate" hreflang="x-default" href="https://reridy.github.io/paradox-doctor/errors/vic3-journal-events.html">
+  <title>빅토리아 3 저널 항목·이벤트 오류 해결 — Paradox Doctor</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../../style.css">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "빅토리아 3 저널 항목과 이벤트 오류", "description": "빅토리아 3 저널 항목(journal entry)과 이벤트가 동작하지 않을 때 고치는 방법입니다. namespace 선언, 중복 ID, ID 오타, 이벤트 scope, add_journal_entry, 필요한 현지화 키를 예시와 함께 확인합니다.", "url": "https://reridy.github.io/paradox-doctor/ko/errors/vic3-journal-events.html", "dateModified": "2026-12-18", "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "빅토리아 3 저널 항목이 나타나지 않는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "대개 그 항목을 add_journal_entry로 추가하는 곳이 없거나, 파일에 파서 오류가 있거나, 실행되는 scope에서 표시 조건이 한 번도 참이 되지 않는 경우입니다."}}, {"@type": "Question", "name": "이벤트 namespace란 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "이벤트 ID의 앞부분으로, 각 이벤트 파일 맨 위에 namespace = 이름으로 선언합니다. ID는 이름.1, 이름.2 같은 모양이어야 합니다."}}, {"@type": "Question", "name": "저널 항목에 키가 그대로 보이는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "항목과 같은 이름의 현지화 키가 없거나, 현지화 파일이 로드되지 않은 경우입니다."}}]}]</script>
+  <script src="../../language.js"></script>
+  <script src="../../analytics.js" defer></script>
+</head>
+<body data-game="vic3">
+<header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">진단</a><a href="../../guides.html">가이드</a><a href="../../privacy.html">개인정보</a><a data-language-choice="en" href="../../errors/vic3-journal-events.html">English</a></nav></header>
+<main class="page">
+  <p class="eyebrow">빅토리아 3 스크립트 가이드</p>
+  <h1>빅토리아 3 저널 항목과 이벤트 오류</h1>
+  <p>저널 항목은 <code>common/journal_entries/</code>에, 이벤트는 <code>events/</code>에 있습니다. 둘은 실패하는 방식이 정해져 있습니다. ID 오타, 선언하지 않은 이벤트 namespace, 정의 하나를 가려 버리는 중복 ID, 그리고 스크립트는 멀쩡한데 망가진 것처럼 보이게 하는 현지화 누락입니다.</p>
+  <p class="muted">2026년 12월 기준.</p>
+  <div class="page-card"><h2>빠른 답</h2><p>이벤트 파일이 <code>namespace</code>를 선언하는지, 모든 이벤트 ID가 겹치지 않고 <code>namespace.번호</code> 모양인지, 저널 항목이 실제로 <code>add_journal_entry</code>로 추가되는지, 필요한 현지화 키가 있는지 확인하세요.</p><div class="guide-cta"><a class="primary-btn" href="../?game=vic3#workspace">저널 항목과 이벤트 검사</a></div></div>
+<div class="page-card"><h2>동작하는 최소 예시</h2><pre><code># common/journal_entries/my_mod_journal_entries.txt
+je_my_reform = {
+    icon = "gfx/interface/icons/event_icons/event_scales.dds"
+    group = je_group_internal_affairs
+    complete = {
+        has_law = law_type:law_universal_suffrage
+    }
+    on_complete = {
+        trigger_event = { id = my_mod.1 }
+    }
+}
+
+# events/my_mod_events.txt
+namespace = my_mod
+
+my_mod.1 = {
+    type = country_event
+    title = my_mod.1.t
+    desc = my_mod.1.d
+    option = { name = my_mod.1.a }
+}</code></pre><p>저널 항목은 어떤 effect에서든 <code>add_journal_entry = { type = je_my_reform }</code>로 시작합니다. <code>icon</code> 경로와 <code>group</code>은 버전마다 바뀌니, 지금 게임 버전의 바닐라 항목에서 복사해 오세요.</p></div>
+<div class="page-card"><h2>흔한 실패 원인</h2><ul><li><strong>namespace를 선언하지 않음.</strong> 모든 이벤트 파일 맨 위에 이벤트 ID 앞부분과 같은 <code>namespace = my_mod</code>가 있어야 합니다.</li><li><strong>이벤트나 저널 ID 중복.</strong> 복사해 붙여 넣다가 같은 ID가 두 번 정의되면 하나만 쓰입니다.</li><li><strong>이벤트 ID 오타.</strong> <code>my_mod.01</code>과 <code>my_mod.1</code>은 다른 ID입니다.</li><li><strong>이벤트 scope가 틀림.</strong> <code>country_event</code>를 state나 캐릭터 scope에서 발동하면 기대대로 실행되지 않습니다. <code>trigger_event</code>를 어디서 부르는지 확인하세요.</li><li><strong>항목을 추가하지 않음.</strong> <code>add_journal_entry</code>를 부르는 곳이 없으면 항목은 정의돼 있어도 나타나지 않습니다.</li><li><strong>현지화 누락.</strong> 저널 항목에는 최소한 <code>je_my_reform</code>, 보통 <code>je_my_reform_reason</code>도 필요하고, 이벤트에는 <code>.t</code>, <code>.d</code>, 선택지 키가 필요합니다.</li></ul></div>
+<div class="page-card"><h2>디버깅 순서</h2><ol><li>저널 파일과 이벤트 파일의 파서 오류부터 고칩니다.</li><li>참조하는 ID가 각각 정확히 한 번만 있는지 확인합니다.</li><li>항목 안에서 쓰는 scope와 저장된 scope를 확인합니다. <a href="vic3-scope.html">unset scope·wrong scope</a>를 참고하세요.</li><li>그다음 게임 안에서 <code>complete</code>, <code>fail</code>, <code>timeout</code> 같은 조건을 확인합니다.</li></ol></div>
+<div class="page-card"><h2>Paradox Doctor가 검사하는 것</h2><p>선택한 파일 전체에서 저널 항목 키와 이벤트 ID의 중복을 보여 주고, 선택한 이벤트 어디에도 없는 저널→이벤트 참조를 표시합니다. 바닐라나 의존 모드 폴더를 로컬에서 선택하면 거기서도 찾아 주기 때문에, 바닐라 이벤트가 없다고 잘못 나오지 않습니다.</p></div>
+  <div class="page-card"><h2>관련 가이드</h2><p><a href="../../errors/vic3-journal-entry-not-working.html">저널 항목이 동작하지 않을 때</a> · <a href="vic3-scope.html">unset scope·wrong scope</a> · <a href="vic3-localization.html">현지화가 안 보일 때</a></p></div>
+  <div class="page-card"><h2>자주 묻는 질문</h2><h3>빅토리아 3 저널 항목이 나타나지 않는 이유는 무엇인가요?</h3><p>대개 그 항목을 add_journal_entry로 추가하는 곳이 없거나, 파일에 파서 오류가 있거나, 실행되는 scope에서 표시 조건이 한 번도 참이 되지 않는 경우입니다.</p><h3>이벤트 namespace란 무엇인가요?</h3><p>이벤트 ID의 앞부분으로, 각 이벤트 파일 맨 위에 namespace = 이름으로 선언합니다. ID는 이름.1, 이름.2 같은 모양이어야 합니다.</p><h3>저널 항목에 키가 그대로 보이는 이유는 무엇인가요?</h3><p>항목과 같은 이름의 현지화 키가 없거나, 현지화 파일이 로드되지 않은 경우입니다.</p></div>
+</main>
+<footer><div><strong>Paradox Doctor</strong><span>비공식 커뮤니티 도구이며 Paradox Interactive와 제휴 관계가 없습니다.</span></div><nav><a href="../../guides.html">Guides</a><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a></nav></footer>
+</body>
+</html>

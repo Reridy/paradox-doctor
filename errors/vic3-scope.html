@@ -8,6 +8,9 @@
   <meta property="og:description" content="Understand Victoria 3 scope errors: what root, scope:, c: and s: mean, why saved scopes are unset, how to guard with exists, and how to use script_docs to check which scope a command needs.">
   <meta property="og:type" content="article">
   <link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/vic3-scope.html">
+  <link rel="alternate" hreflang="en" href="https://reridy.github.io/paradox-doctor/errors/vic3-scope.html">
+  <link rel="alternate" hreflang="ko" href="https://reridy.github.io/paradox-doctor/ko/errors/vic3-scope.html">
+  <link rel="alternate" hreflang="x-default" href="https://reridy.github.io/paradox-doctor/errors/vic3-scope.html">
   <title>Victoria 3 Unset Scope and Wrong Scope Errors — How to Fix — Paradox Doctor</title>
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Victoria 3 unset scope, wrong scope and event-target errors", "description": "Understand Victoria 3 scope errors: what root, scope:, c: and s: mean, why saved scopes are unset, how to guard with exists, and how to use script_docs to check which scope a command needs.", "url": "https://reridy.github.io/paradox-doctor/errors/vic3-scope.html", "dateModified": "2026-12-11", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does unset scope mean in Victoria 3?", "acceptedAnswer": {"@type": "Answer", "text": "The script referenced a saved scope or event target that was never set at that moment, usually because save_scope_as did not run or found nothing."}}, {"@type": "Question", "name": "How do I find which scope an effect needs?", "acceptedAnswer": {"@type": "Answer", "text": "Run script_docs in the debug console; it writes effect and trigger documentation, including supported scopes, to the logs folder."}}, {"@type": "Question", "name": "Why do I get thousands of scope errors?", "acceptedAnswer": {"@type": "Answer", "text": "A periodic script, such as a journal entry check, can hit the same bad scope every tick. Fix the one source and the repeats disappear."}}]}]</script>
@@ -15,7 +18,7 @@
   <script src="../analytics.js" defer></script>
 </head>
 <body data-game="vic3">
-<header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></header>
+<header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a><a data-language-choice="ko" href="../ko/errors/vic3-scope.html">한국어</a></nav></header>
 <main class="page">
   <p class="eyebrow">Victoria 3 Jomini guide</p>
   <h1>Victoria 3 unset scope, wrong scope and event-target errors</h1>
