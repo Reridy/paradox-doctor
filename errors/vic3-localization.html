@@ -8,6 +8,9 @@
   <meta property="og:description" content="Victoria 3 shows raw keys like je_my_entry instead of text? Check folder name, _l_english.yml filename, UTF-8 with BOM, the l_english: header, key formatting, duplicates and the replace folder.">
   <meta property="og:type" content="article">
   <link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/vic3-localization.html">
+  <link rel="alternate" hreflang="en" href="https://reridy.github.io/paradox-doctor/errors/vic3-localization.html">
+  <link rel="alternate" hreflang="ko" href="https://reridy.github.io/paradox-doctor/ko/errors/vic3-localization.html">
+  <link rel="alternate" hreflang="x-default" href="https://reridy.github.io/paradox-doctor/errors/vic3-localization.html">
   <title>Victoria 3 Localization Not Showing (Raw Keys) — Fix Checklist — Paradox Doctor</title>
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Victoria 3 localization not showing: fix checklist", "description": "Victoria 3 shows raw keys like je_my_entry instead of text? Check folder name, _l_english.yml filename, UTF-8 with BOM, the l_english: header, key formatting, duplicates and the replace folder.", "url": "https://reridy.github.io/paradox-doctor/errors/vic3-localization.html", "dateModified": "2026-12-11", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Victoria 3 need a BOM in localization files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, save localization .yml files as UTF-8 with BOM. A missing BOM is a common reason a whole file does not load."}}, {"@type": "Question", "name": "Why does my text show in HOI4 but not Victoria 3?", "acceptedAnswer": {"@type": "Answer", "text": "HOI4 uses the localisation folder and Victoria 3 uses localization. The folder must match the game."}}, {"@type": "Question", "name": "How do I change vanilla text without copying the whole file?", "acceptedAnswer": {"@type": "Answer", "text": "Put only the changed keys in a file inside a replace folder."}}]}]</script>
@@ -15,7 +18,7 @@
   <script src="../analytics.js" defer></script>
 </head>
 <body data-game="vic3">
-<header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></header>
+<header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a><a data-language-choice="ko" href="../ko/errors/vic3-localization.html">한국어</a></nav></header>
 <main class="page">
   <p class="eyebrow">Victoria 3 localization guide</p>
   <h1>Victoria 3 localization not showing: fix checklist</h1>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="빅토리아 3에서 현지화 글 대신 je_my_journal 같은 키가 그대로 보일 때 확인할 것들입니다. localization 폴더 철자, _l_english.yml 파일 이름, BOM 있는 UTF-8, l_english: 헤더, replace 폴더로 바닐라 글을 덮어쓰는 법을 설명합니다.">
+  <meta property="og:title" content="빅토리아 3 현지화가 안 보일 때 해결 체크리스트 — Paradox Doctor">
+  <meta property="og:description" content="빅토리아 3에서 현지화 글 대신 je_my_journal 같은 키가 그대로 보일 때 확인할 것들입니다. localization 폴더 철자, _l_english.yml 파일 이름, BOM 있는 UTF-8, l_english: 헤더, replace 폴더로 바닐라 글을 덮어쓰는 법을 설명합니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://reridy.github.io/paradox-doctor/ko/errors/vic3-localization.html">
+  <link rel="canonical" href="https://reridy.github.io/paradox-doctor/ko/errors/vic3-localization.html">
+  <link rel="alternate" hreflang="en" href="https://reridy.github.io/paradox-doctor/errors/vic3-localization.html">
+  <link rel="alternate" hreflang="ko" href="https://reridy.github.io/paradox-doctor/ko/errors/vic3-localization.html">
+  <link rel="alternate" hreflang="x-default" href="https://reridy.github.io/paradox-doctor/errors/vic3-localization.html">
+  <title>빅토리아 3 현지화가 안 보일 때 해결 체크리스트 — Paradox Doctor</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><link rel="stylesheet" href="../../style.css">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "빅토리아 3 현지화가 안 보일 때: 해결 체크리스트", "description": "빅토리아 3에서 현지화 글 대신 je_my_journal 같은 키가 그대로 보일 때 확인할 것들입니다. localization 폴더 철자, _l_english.yml 파일 이름, BOM 있는 UTF-8, l_english: 헤더, replace 폴더로 바닐라 글을 덮어쓰는 법을 설명합니다.", "url": "https://reridy.github.io/paradox-doctor/ko/errors/vic3-localization.html", "dateModified": "2026-12-18", "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "빅토리아 3 현지화 파일에 BOM이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 현지화 .yml 파일은 BOM이 있는 UTF-8로 저장하세요. BOM이 없으면 파일 전체가 로드되지 않는 경우가 흔합니다."}}, {"@type": "Question", "name": "호이4에서는 보이던 글이 빅토리아 3에서는 안 보이는 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "호이4는 localisation 폴더를, 빅토리아 3는 localization 폴더를 씁니다. 폴더 이름이 게임에 맞아야 합니다."}}, {"@type": "Question", "name": "바닐라 글을 파일 전체를 복사하지 않고 바꾸려면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "바꿀 키만 replace 폴더 안의 파일에 넣으세요."}}]}]</script>
+  <script src="../../language.js"></script>
+  <script src="../../analytics.js" defer></script>
+</head>
+<body data-game="vic3">
+<header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">진단</a><a href="../../guides.html">가이드</a><a href="../../privacy.html">개인정보</a><a data-language-choice="en" href="../../errors/vic3-localization.html">English</a></nav></header>
+<main class="page">
+  <p class="eyebrow">빅토리아 3 현지화 가이드</p>
+  <h1>빅토리아 3 현지화가 안 보일 때: 해결 체크리스트</h1>
+  <p>빅토리아 3가 글 대신 <code>je_my_journal</code>이나 <code>my_event.1.t</code> 같은 키를 그대로 보여 준다면, 키가 없거나 그 키가 든 파일이 아예 로드되지 않은 것입니다. 파일 형식 실수 하나만으로 그 파일의 모든 키가 사라집니다.</p>
+  <p class="muted">2026년 12월 기준.</p>
+  <div class="page-card"><h2>빠른 답</h2><p>다섯 가지를 확인하세요. 파일이 <code>localization/</code>(z 철자) 안에 있는지, 이름이 <code>_l_english.yml</code>로 끝나는지, <strong>BOM이 있는</strong> UTF-8로 저장됐는지, 첫 줄이 <code>l_english:</code>인지, 각 항목이 공백 한 칸으로 들여쓰기되고 따옴표로 감싸졌는지입니다.</p><div class="guide-cta"><a class="primary-btn" href="../?game=vic3#workspace">현지화 파일 검사</a></div></div>
+<div class="page-card"><h2>올바른 파일 구조</h2><pre><code>my_mod/
+  localization/
+    english/
+      my_mod_l_english.yml
+    replace/
+      english/
+        my_overrides_l_english.yml</code></pre><pre><code>l_english:
+ je_my_journal: "My Journal Entry"
+ je_my_journal_reason: "Why this matters"
+ my_event.1.t: "A New Era"
+ my_event.1.d: "Description text."
+ my_event.1.a: "Excellent."</code></pre><p>빅토리아 3는 <code>localization</code>을, 호이4는 <code>localisation</code>을 씁니다. 호이4 강좌에서 폴더 이름을 그대로 가져오면 빅토리아 3 모드의 글이 하나도 안 나오는 흔한 원인이 됩니다.</p></div>
+<div class="page-card"><h2>파일의 글이 전부 안 보일 때</h2><ol><li>폴더 이름이 <code>localization</code>으로 쓰여 있는지 확인합니다.</li><li>파일 이름에 <code>l_english</code>가 들어 있고 가능하면 <code>_l_english.yml</code>로 끝나는지, 확장자가 <code>.yaml</code>이나 <code>.txt</code>가 아닌 <code>.yml</code>인지 확인합니다.</li><li>인코딩이 BOM 있는 UTF-8인지 확인합니다. 많은 에디터가 기본으로 BOM 없는 UTF-8로 저장하니 직접 바꿔야 합니다.</li><li>첫 줄이 정확히 <code>l_english:</code>인지 확인합니다.</li><li>들여쓰기에 탭 문자가 없는지 확인합니다.</li></ol></div>
+<div class="page-card"><h2>일부 키만 안 보일 때</h2><ul><li>스크립트의 키와 파일의 키가 한 글자 다릅니다(대소문자도 구분합니다).</li><li>앞 줄의 닫는 따옴표가 빠져 뒤 항목들이 깨졌습니다.</li><li>키가 두 번 정의됐습니다. 일반 파일에서는 먼저 로드된 정의가 남기 때문에 나중에 쓴 내 글이 무시될 수 있습니다. <a href="duplicate-localization.html">중복 현지화 키</a>를 참고하세요.</li><li>저널 항목에는 <code>je_name_reason</code> 같은 추가 키가, 이벤트에는 <code>.t</code>, <code>.d</code>, 선택지 키가 필요합니다.</li></ul></div>
+<div class="page-card"><h2>바닐라 글 덮어쓰기</h2><p>바닐라에 있는 글을 바꾸려면 파일을 <code>replace</code> 폴더에 넣으세요. <code>localization/replace/english/</code>와 <code>localization/english/replace/</code> 둘 다 된다는 보고가 있습니다. replace 폴더의 항목은 기존 키를 덮어쓰지만, 일반 파일은 덮어쓰지 않습니다.</p></div>
+<div class="page-card"><h2>자동으로 검사하기</h2><p>Paradox Doctor는 선택한 파일들의 현지화 헤더, 항목 모양, BOM 여부, 중복 키를 파일을 올리지 않고 검사합니다. 커뮤니티 검사 도구 <em>vic3-tiger</em>도 현지화를 나머지 스크립트와 함께 검사해 주는 좋은 선택지입니다.</p></div>
+  <div class="page-card"><h2>관련 가이드</h2><p><a href="duplicate-localization.html">중복 현지화 키</a> · <a href="vic3-journal-events.html">저널 항목과 이벤트</a> · <a href="../../errors/vic3-thousands-of-errors.html">오류가 수천 개 나올 때</a></p></div>
+  <div class="page-card"><h2>자주 묻는 질문</h2><h3>빅토리아 3 현지화 파일에 BOM이 필요한가요?</h3><p>네. 현지화 .yml 파일은 BOM이 있는 UTF-8로 저장하세요. BOM이 없으면 파일 전체가 로드되지 않는 경우가 흔합니다.</p><h3>호이4에서는 보이던 글이 빅토리아 3에서는 안 보이는 이유는 무엇인가요?</h3><p>호이4는 localisation 폴더를, 빅토리아 3는 localization 폴더를 씁니다. 폴더 이름이 게임에 맞아야 합니다.</p><h3>바닐라 글을 파일 전체를 복사하지 않고 바꾸려면 어떻게 하나요?</h3><p>바꿀 키만 replace 폴더 안의 파일에 넣으세요.</p></div>
+</main>
+<footer><div><strong>Paradox Doctor</strong><span>비공식 커뮤니티 도구이며 Paradox Interactive와 제휴 관계가 없습니다.</span></div><nav><a href="../../guides.html">Guides</a><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a></nav></footer>
+</body>
+</html>

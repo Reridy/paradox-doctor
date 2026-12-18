@@ -8,6 +8,9 @@
   <meta property="og:description" content="Reference for Victoria 3 journal entry and event modding errors: required files and keys, event namespaces and IDs, duplicate IDs, localization keys and how a journal entry calls an event.">
   <meta property="og:type" content="article">
   <link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/vic3-journal-events.html">
+  <link rel="alternate" hreflang="en" href="https://reridy.github.io/paradox-doctor/errors/vic3-journal-events.html">
+  <link rel="alternate" hreflang="ko" href="https://reridy.github.io/paradox-doctor/ko/errors/vic3-journal-events.html">
+  <link rel="alternate" hreflang="x-default" href="https://reridy.github.io/paradox-doctor/errors/vic3-journal-events.html">
   <title>Victoria 3 Journal Entry and Event Errors — Modding Reference — Paradox Doctor</title>
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Victoria 3 journal entry and event errors", "description": "Reference for Victoria 3 journal entry and event modding errors: required files and keys, event namespaces and IDs, duplicate IDs, localization keys and how a journal entry calls an event.", "url": "https://reridy.github.io/paradox-doctor/errors/vic3-journal-events.html", "dateModified": "2026-12-11", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does my Victoria 3 journal entry not appear?", "acceptedAnswer": {"@type": "Answer", "text": "Usually nothing calls add_journal_entry for it, the file has a parser error, or its visibility conditions are never true in the scope where it runs."}}, {"@type": "Question", "name": "What is an event namespace?", "acceptedAnswer": {"@type": "Answer", "text": "The prefix of event IDs, declared with namespace = name at the top of each event file. IDs must look like name.1, name.2 and so on."}}, {"@type": "Question", "name": "Why does my journal entry show a raw key?", "acceptedAnswer": {"@type": "Answer", "text": "The localization key with the same name as the entry is missing, or the localization file failed to load."}}]}]</script>
@@ -15,7 +18,7 @@
   <script src="../analytics.js" defer></script>
 </head>
 <body data-game="vic3">
-<header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></header>
+<header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a><a data-language-choice="ko" href="../ko/errors/vic3-journal-events.html">한국어</a></nav></header>
 <main class="page">
   <p class="eyebrow">Victoria 3 script guide</p>
   <h1>Victoria 3 journal entry and event errors</h1>
