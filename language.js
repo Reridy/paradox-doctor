@@ -30,7 +30,10 @@ function pdSetLanguagePreference(language) {
     ['/paradox-doctor/errors/unknown-effect.html', '/paradox-doctor/ko/errors/unknown-effect.html'],
     ['/paradox-doctor/errors/vic3-localization.html', '/paradox-doctor/ko/errors/vic3-localization.html'],
     ['/paradox-doctor/errors/vic3-scope.html', '/paradox-doctor/ko/errors/vic3-scope.html'],
-    ['/paradox-doctor/errors/vic3-journal-events.html', '/paradox-doctor/ko/errors/vic3-journal-events.html']
+    ['/paradox-doctor/errors/vic3-journal-events.html', '/paradox-doctor/ko/errors/vic3-journal-events.html'],
+    ['/paradox-doctor/errors/vic3-journal-entry-not-working.html', '/paradox-doctor/ko/errors/vic3-journal-entry-not-working.html'],
+    ['/paradox-doctor/errors/vic3-map-state.html', '/paradox-doctor/ko/errors/vic3-map-state.html'],
+    ['/paradox-doctor/errors/vic3-thousands-of-errors.html', '/paradox-doctor/ko/errors/vic3-thousands-of-errors.html']
   ]);
   const localizedKoreanGuides = new Set([
     'errors/hoi4-error-log-guide.html',
@@ -45,7 +48,10 @@ function pdSetLanguagePreference(language) {
     'errors/unknown-effect.html',
     'errors/vic3-localization.html',
     'errors/vic3-scope.html',
-    'errors/vic3-journal-events.html'
+    'errors/vic3-journal-events.html',
+    'errors/vic3-journal-entry-not-working.html',
+    'errors/vic3-map-state.html',
+    'errors/vic3-thousands-of-errors.html'
   ]);
 
   const saved = pdGetLanguagePreference();
