@@ -8,6 +8,9 @@
   <meta property="og:description" content="Checklist for Victoria 3 state region modding errors: provinces in two state regions, history/states create_state mismatches, unique IDs, strategic regions and localization for new states.">
   <meta property="og:type" content="article">
   <link rel="canonical" href="https://reridy.github.io/paradox-doctor/errors/vic3-map-state.html">
+  <link rel="alternate" hreflang="en" href="https://reridy.github.io/paradox-doctor/errors/vic3-map-state.html">
+  <link rel="alternate" hreflang="ko" href="https://reridy.github.io/paradox-doctor/ko/errors/vic3-map-state.html">
+  <link rel="alternate" hreflang="x-default" href="https://reridy.github.io/paradox-doctor/errors/vic3-map-state.html">
   <title>Victoria 3 State Region Errors: Modding Checklist — Paradox Doctor</title>
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Victoria 3 state region and province errors", "description": "Checklist for Victoria 3 state region modding errors: provinces in two state regions, history/states create_state mismatches, unique IDs, strategic regions and localization for new states.", "url": "https://reridy.github.io/paradox-doctor/errors/vic3-map-state.html", "dateModified": "2026-12-11", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paradox Doctor", "url": "https://reridy.github.io/paradox-doctor/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Victoria 3 crash after I split a state region?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a province is still listed in the old region, or history/states still assigns it under the old region name."}}, {"@type": "Question", "name": "Where is state ownership defined in Victoria 3?", "acceptedAnswer": {"@type": "Answer", "text": "In history/states, using create_state blocks inside each s:STATE_NAME entry."}}, {"@type": "Question", "name": "Why does my new state show STATE_MY_REGION on the map?", "acceptedAnswer": {"@type": "Answer", "text": "The localization key for the state region is missing or its file did not load."}}]}]</script>
@@ -15,7 +18,7 @@
   <script src="../analytics.js" defer></script>
 </head>
 <body data-game="vic3">
-<header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a></nav></header>
+<header class="site-header"><a class="brand" href="../?game=vic3"><span class="brand-mark">PD</span><span>Paradox Doctor</span></a><nav><a href="../?game=vic3#workspace">Diagnose</a><a href="../guides.html">Guides</a><a href="../privacy.html">Privacy</a><a data-language-choice="ko" href="../ko/errors/vic3-map-state.html">한국어</a></nav></header>
 <main class="page">
   <p class="eyebrow">Victoria 3 map guide</p>
   <h1>Victoria 3 state region and province errors</h1>
