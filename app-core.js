@@ -38,7 +38,7 @@ const profiles = {
       [pdText('Localization','현지화'), pdText('Localization not showing','현지화가 표시되지 않음'), pdText('Check path, header, syntax and file encoding.','경로, 헤더, 문법, 파일 인코딩을 확인합니다.'), `${LOCAL_GUIDE_BASE}vic3-localization.html`],
       ['Jomini', pdText('Unset / wrong scope','Unset / wrong scope'), pdText('Understand event-target and scope failures.','event target과 scope 오류를 추적합니다.'), `${LOCAL_GUIDE_BASE}vic3-scope.html`],
       [pdText('Journal','저널'), pdText('Journal entries & events','Journal entry 및 event'), pdText('Check object structure and unresolved references.','오브젝트 구조와 해결되지 않은 참조를 확인합니다.'), `${LOCAL_GUIDE_BASE}vic3-journal-events.html`],
-      [pdText('Map','지도'), pdText('State-region failures','State-region 오류'), pdText('Review duplicate province membership and state regions.','중복 province 소속과 state region을 확인합니다.'), `${GUIDE_BASE}vic3-map-state.html`]
+      [pdText('Map','지도'), pdText('State-region failures','State-region 오류'), pdText('Review duplicate province membership and state regions.','중복 province 소속과 state region을 확인합니다.'), `${LOCAL_GUIDE_BASE}vic3-map-state.html`]
     ]
   }
 };
