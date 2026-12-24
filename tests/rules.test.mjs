@@ -63,3 +63,10 @@ test('log location reads the HOI4 parser format: in file: "path" near line: N',(
   const old=c.extractLogLocation('Unknown effect-type: x in common/national_focus/ger.txt line : 88','error.log',2);
   assert.equal(old.file,'common/national_focus/ger.txt'); assert.equal(old.line,88);
 });
+
+test('log message drops the [time][file.cpp:N]: prefix including the colon',()=>{
+  const src=fs.readFileSync('app-log-runner.js','utf8');
+  const fn=src.slice(src.indexOf('function cleanLogLine'),src.indexOf('function analyzeLog'));
+  const c={};vm.createContext(c);vm.runInContext(fn,c);
+  assert.equal(c.cleanLogLine('[00:01:13][effect.cpp:542]: Unknown effect-type: x'),'Unknown effect-type: x');
+});

@@ -26,7 +26,7 @@ function extractLogLocation(line, fallbackFile, fallbackLine) {
   return {file:fallbackFile,line:fallbackLine};
 }
 function normalizeLogMessage(s) { return s.toLowerCase().replace(/line\s*:?\s*\d+/g,'line').replace(/\d+/g,'#').replace(/[A-F0-9]{8,}/gi,'#').slice(0,240); }
-function cleanLogLine(line) { return line.replace(/^(?:\[[^\]]+\])+\s*/,'').trim().slice(0,650); }
+function cleanLogLine(line) { return line.replace(/^(?:\[[^\]]+\])+\s*/,'').replace(/^:\s*/,'').trim().slice(0,650); }
 function analyzeLog(text) {
   if (!text.trim()) return [];
   const raw=[];
