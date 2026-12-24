@@ -37,3 +37,7 @@ h1,h2,h3{letter-spacing:0!important}h1,h2,h3,strong,b{font-weight:700}
 .page a:not(.primary-btn):not(.secondary-btn){color:var(--accent)}
 .dialog{border-radius:4px}
 footer{border-top:1px solid var(--line2)}
+.guide-card span{color:var(--muted)}
+.feedback-strip{width:min(1060px,calc(100% - 32px));margin:0 auto 32px;padding:16px 12px}
+.hero code,.page code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;background:var(--head);border:1px solid var(--line);border-radius:3px;padding:0 4px}
+.page pre code{background:none;border:0;padding:0;font-size:inherit}
