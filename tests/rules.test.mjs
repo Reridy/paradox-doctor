@@ -53,3 +53,13 @@ test('supported_version wildcard matching works',()=>{
   assert.equal(c.versionMatches('1.17.*','1.17.4'),true);
   assert.equal(c.versionMatches('1.17.*','1.18.0'),false);
 });
+
+test('log location reads the HOI4 parser format: in file: "path" near line: N',()=>{
+  const src=fs.readFileSync('app-log-runner.js','utf8');
+  const fn=src.slice(src.indexOf('function extractLogLocation'),src.indexOf('function normalizeLogMessage'));
+  const c={};vm.createContext(c);vm.runInContext(fn,c);
+  const loc=c.extractLogLocation('[00:01:12][persistent.cpp:46]: Error: "Unexpected token: }, near line: 214" in file: "common/national_focus/ger.txt" near line: 214','error.log',1);
+  assert.equal(loc.file,'common/national_focus/ger.txt'); assert.equal(loc.line,214);
+  const old=c.extractLogLocation('Unknown effect-type: x in common/national_focus/ger.txt line : 88','error.log',2);
+  assert.equal(old.file,'common/national_focus/ger.txt'); assert.equal(old.line,88);
+});

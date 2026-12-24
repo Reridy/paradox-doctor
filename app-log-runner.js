@@ -17,6 +17,7 @@ function analyzeReference(entries) {
 
 function extractLogLocation(line, fallbackFile, fallbackLine) {
   const patterns = [
+    /file:\s*["']([^"']+\.(?:txt|yml|yaml|gui|asset))["']\s*,?\s*near line:?\s*(\d+)/i,
     /(?:file|at)[:\s]+["']?([^"'\s]+\.(?:txt|yml|yaml|gui|asset))(?::|\s+line\s+)(\d+)/i,
     /([^\s"']+\.(?:txt|yml|yaml|gui|asset)):(\d+)/i,
     /([^\s"']+\.(?:txt|yml|yaml|gui|asset))\s+line\s*:?\s*(\d+)/i
