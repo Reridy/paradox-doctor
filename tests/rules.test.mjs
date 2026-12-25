@@ -70,3 +70,13 @@ test('log message drops the [time][file.cpp:N]: prefix including the colon',()=>
   const c={};vm.createContext(c);vm.runInContext(fn,c);
   assert.equal(c.cleanLogLine('[00:01:13][effect.cpp:542]: Unknown effect-type: x'),'Unknown effect-type: x');
 });
+
+test('HOI4 "Invalid scope" log line is a scope failure, not an unclassified engine error',()=>{
+  const src=fs.readFileSync('app-log-runner.js','utf8');
+  const fn=src.slice(src.indexOf('function extractLogLocation'),src.indexOf('function dedupeAndPrioritize'));
+  const c={state:{game:'hoi4',logFile:null},pdText:(en)=>en,makeFinding:(severity,title,file,line,explanation,opts={})=>({severity,title,file,line,explanation,frequency:1,...opts})};
+  vm.createContext(c);vm.runInContext(fn,c);
+  const r=c.analyzeLog('[00:01:22][scopedtrigger.cpp:77]: Invalid scope, expected COUNTRY in common/decisions/ger.txt line : 19');
+  assert.equal(r.length,1); assert.equal(r[0].category,'Scope'); assert.equal(r[0].root,true);
+  assert.equal(r[0].file,'common/decisions/ger.txt'); assert.equal(r[0].line,19);
+});
