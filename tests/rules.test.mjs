@@ -80,3 +80,13 @@ test('HOI4 "Invalid scope" log line is a scope failure, not an unclassified engi
   assert.equal(r.length,1); assert.equal(r[0].category,'Scope'); assert.equal(r[0].root,true);
   assert.equal(r[0].file,'common/decisions/ger.txt'); assert.equal(r[0].line,19);
 });
+
+test('HOI4 "Failed to generate a name" log line points to a missing name list',()=>{
+  const src=fs.readFileSync('app-log-runner.js','utf8');
+  const fn=src.slice(src.indexOf('function extractLogLocation'),src.indexOf('function dedupeAndPrioritize'));
+  const c={state:{game:'hoi4',logFile:null},pdText:(en)=>en,makeFinding:(severity,title,file,line,explanation,opts={})=>({severity,title,file,line,explanation,frequency:1,...opts})};
+  vm.createContext(c);vm.runInContext(fn,c);
+  const r=c.analyzeLog('[17:57:08][2005.03.10.01][character_manager.cpp:257]: Failed to generate a name for a character of origins Florida and for country Florida');
+  assert.equal(r.length,1); assert.equal(r[0].category,'Names'); assert.equal(r[0].severity,'warning');
+  assert.ok(r[0].explanation.startsWith('Failed to generate'));
+});
